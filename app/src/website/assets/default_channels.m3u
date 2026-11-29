@@ -30,7 +30,7 @@ http://45.170.130.224:8000/play/a032/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento",E40
 https://copacotf.desdeparaguay.net/e40tv/e40tv_py_alta/playlist.m3u8?admin=tvaccion
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias",Monumental TV
-https://copacogen.desdeparaguay.net/monumentaltv/monumentaltv_med/playlist.m3u8?admin=tvaccion
+desdeparaguay://monumentaltv
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias",Ñandutí
 https://zn1tf.desdeparaguay.net/nandutitv/nandutitv_alta/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias" backup-url="dailymotion://kQRS6ZAjGuMkByE4Mtc?referer=https://www.abc.com.py/&embedder=https://www.abc.com.py/",ABC-TV Paraguay
@@ -172,21 +172,15 @@ http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/7234/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Alemania" group-title="Deportes",Sky Sport Bundesliga 3 HD
 http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/7235/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Deportes",Sky Sports Main Event
-http://89.187.179.148:826/1368/gXwiagaXda/120351
+http://89.187.179.148:826/1368/gXwiagaXda/120398
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Deportes",Sky Sports Premier League
-http://89.187.179.148:826/1368/gXwiagaXda/120355
+https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/413.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Deportes",Sky Sports Football
-http://89.187.179.148:826/1368/gXwiagaXda/120349
+https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/720.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Deportes",Sky Sports F1
-http://89.187.179.148:826/1368/gXwiagaXda/120348
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Deportes",Sky Sports Action
-http://89.187.179.148:826/1368/gXwiagaXda/120346
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Deportes",Sky Sports Racing
-http://89.187.179.148:826/1368/gXwiagaXda/120356
+http://89.187.179.148:826/1368/gXwiagaXda/120397
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Deportes",Sky Sports Mix (1080p)
-http://89.187.179.148:826/1368/gXwiagaXda/120352
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Deportes",Sky Sports+ (1080p)
-http://89.187.179.148:826/1368/gXwiagaXda/120354
+https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/4062.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Deportes",Sky Sports 1 (4K UHD)
 http://89.187.179.148:826/1368/gXwiagaXda/120395
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Deportes",Sky Sports 2 (4K UHD)

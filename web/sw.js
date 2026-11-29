@@ -1,5 +1,5 @@
 // Service Worker básico para TVV.LAT (PWA Shell Caching)
-const CACHE_NAME = 'tvv-20261127-1300';
+const CACHE_NAME = 'tvv-20261129-1330';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
