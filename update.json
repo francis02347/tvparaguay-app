@@ -1,6 +1,7 @@
 {
-  "versionCode": 190,
-  "versionName": "2.92",
-  "apkUrl": "https://github.com/francis02347/tvparaguay-app/releases/download/v2.92/app-website-release.apk",
-  "releaseNotes": "Actualización automática de la versión completa (sabor web) construida para la versión v2.92."
+  "versionCode": 191,
+  "versionName": "2.93",
+  "apkUrl": "https://github.com/francis02347/tvparaguay-app/releases/download/v2.93/app-website-release.apk",
+  "releaseNotes": "Actualización v2.93: Reparación de Monumental TV en Full HD y restauración de Sky Sports Main Event, Premier League, Football, F1 y Mix.",
+  "changelog": "Reparadas las transmisiones en vivo de Monumental TV y los canales Sky Sports Main Event, Premier League, Football, F1 y Mix."
 }
