@@ -52,8 +52,8 @@ android {
         applicationId "com.tvpy.tvapp"
         minSdk 26
         targetSdk 35
-        versionCode 191
-        versionName "2.93"
+        versionCode 192
+        versionName "2.94"
     }
 
     buildFeatures {
