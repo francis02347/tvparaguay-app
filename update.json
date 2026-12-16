@@ -2,6 +2,5 @@
   "versionCode": 192,
   "versionName": "2.94",
   "apkUrl": "https://github.com/francis02347/tvparaguay-app/releases/download/v2.94/app-website-release.apk",
-  "releaseNotes": "Actualización v2.94: Banner compacto para el mando remoto con enlace directo de conexión.",
-  "changelog": "Se reemplazó el cuadro QR flotante por un banner compacto con el enlace directo al control remoto web."
+  "releaseNotes": "Actualización automática de la versión completa (sabor web) construida para la versión v2.94."
 }
