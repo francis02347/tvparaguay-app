@@ -2863,8 +2863,6 @@ if (keyCode == android.view.KeyEvent.KEYCODE_BACK) {
     // ==========================================================================
     private void setupRemoteQrOverlay() {
         cardRemoteQr  = findViewById(R.id.cardRemoteQr);
-        imgRemoteQr   = findViewById(R.id.imgRemoteQr);
-        pbRemoteQr    = findViewById(R.id.pbRemoteQr);
         tvRemoteQrUrl = findViewById(R.id.tvRemoteQrUrl);
         View btnDismissQr = findViewById(R.id.btnDismissQr);
 
@@ -2923,31 +2921,14 @@ if (keyCode == android.view.KeyEvent.KEYCODE_BACK) {
                 .setDuration(300)
                 .start();
 
-        if (pbRemoteQr != null) pbRemoteQr.setVisibility(View.VISIBLE);
-        if (imgRemoteQr != null) imgRemoteQr.setImageDrawable(null);
-
-        RemoteControlManager.getInstance().getOrGenerateQrBitmap(this, new RemoteControlManager.QrCallback() {
-            @Override
-            public void onQrLoaded(Bitmap bitmap, String localUrl) {
-                if (isFinishing() || isDestroyed()) return;
-                if (pbRemoteQr != null) pbRemoteQr.setVisibility(View.GONE);
-                if (imgRemoteQr != null) imgRemoteQr.setImageBitmap(bitmap);
-                if (tvRemoteQrUrl != null) {
-                    String shortUrl = localUrl.replace("http://", "").replace("https://", "");
-                    tvRemoteQrUrl.setText(shortUrl);
-                }
+        if (tvRemoteQrUrl != null) {
+            String wifiIp = LocalRemoteServer.getWifiIpAddress(PlayerActivity.this);
+            if (wifiIp != null && !wifiIp.isEmpty()) {
+                tvRemoteQrUrl.setText("http://" + wifiIp + ":" + LocalRemoteServer.PORT);
+            } else {
+                tvRemoteQrUrl.setText("Conecta a Wi-Fi");
             }
-
-            @Override
-            public void onError(Exception e) {
-                if (isFinishing() || isDestroyed()) return;
-                if (pbRemoteQr != null) pbRemoteQr.setVisibility(View.GONE);
-                if (tvRemoteQrUrl != null) {
-                    String wifiIp = LocalRemoteServer.getWifiIpAddress(PlayerActivity.this);
-                    tvRemoteQrUrl.setText(wifiIp + ":8088");
-                }
-            }
-        });
+        }
     }
 
     private void hideRemoteQrOverlay(boolean showConfirmation) {

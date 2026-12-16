@@ -479,101 +479,64 @@
             android:clickable="true" />
     </LinearLayout>
 
-    <!-- MINI OVERLAY FLOTANTE QR: VINCULAR CONTROL REMOTO CELULAR -->
+    <!-- MINI OVERLAY FLOTANTE LINK: VINCULAR CONTROL REMOTO CELULAR -->
     <LinearLayout
         android:id="@+id/cardRemoteQr"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="24dp"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="16dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:background="@drawable/bg_remote_qr_card"
-        android:padding="12dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
         android:elevation="14dp"
         android:focusable="true"
         android:clickable="true"
         android:visibility="gone">
 
-        <!-- Fila superior: Titulo e icono -->
-        <LinearLayout
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingBottom="6dp">
+            android:text="📱"
+            android:textSize="13sp"
+            android:layout_marginEnd="6dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="📱"
-                android:textSize="13sp"
-                android:layout_marginEnd="5dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mando:"
+            android:textColor="#00f0ff"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginEnd="6dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Control Celular"
-                android:textColor="#00f0ff"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.05" />
-
-            <TextView
-                android:id="@+id/btnDismissQr"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:text="✕"
-                android:textColor="#94a3b8"
-                android:textSize="12sp"
-                android:gravity="center"
-                android:layout_marginStart="10dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:focusable="false"
-                android:clickable="true" />
-        </LinearLayout>
-
-        <!-- Contenedor del Codigo QR (Ampliado a 135dp para escaneo fácil a distancia) -->
-        <FrameLayout
-            android:layout_width="135dp"
-            android:layout_height="135dp"
-            android:background="@drawable/bg_qr_white_box"
-            android:padding="4dp">
-
-            <ImageView
-                android:id="@+id/imgRemoteQr"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="fitCenter"
-                android:contentDescription="Codigo QR para Control Remoto" />
-
-            <ProgressBar
-                android:id="@+id/pbRemoteQr"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_gravity="center" />
-        </FrameLayout>
-
-        <!-- URL o IP debajo del QR -->
         <TextView
             android:id="@+id/tvRemoteQrUrl"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="192.168.1.XX:8088"
+            android:text="http://192.168.1.XX:8088"
             android:textColor="#e2e8f0"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:fontFamily="monospace"
-            android:textStyle="bold"
-            android:paddingTop="6dp" />
+            android:textStyle="bold" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Escanea o pulsa OK para agrandar"
-            android:textColor="#38bdf8"
-            android:textSize="10sp"
-            android:paddingTop="2dp" />
+            android:id="@+id/btnDismissQr"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:text="✕"
+            android:textColor="#94a3b8"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:focusable="false"
+            android:clickable="true" />
     </LinearLayout>
 
 </FrameLayout>
