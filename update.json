@@ -1,6 +1,7 @@
 {
-  "versionCode": 192,
-  "versionName": "2.94",
-  "apkUrl": "https://github.com/francis02347/tvparaguay-app/releases/download/v2.94/app-website-release.apk",
-  "releaseNotes": "Actualización automática de la versión completa (sabor web) construida para la versión v2.94."
+  "versionCode": 193,
+  "versionName": "2.95",
+  "apkUrl": "https://github.com/francis02347/tvparaguay-app/releases/download/v2.95/app-website-release.apk",
+  "releaseNotes": "Actualizaci?n v2.95: Reparaci?n de 50 canales de TV, nuevos respaldos verificados y mejoras de reproducci?n.",
+  "changelog": "Se repararon 44 canales visibles y 6 ocultos (Latele, NPY, E40, ABC-TV, Telefe, Gen, Popu TV, ESPN, Fox Deportes, Fox Sports 2, TNT Sports, Real Madrid TV, Teledeporte, Cartoon Network, Disney Channel, Nickelodeon, History, Enlace, Paramount+, entre otros). Se promovieron respaldos verificados a se?ales principales y se a?adieron respaldos y cabeceras HTTP necesarias."
 }

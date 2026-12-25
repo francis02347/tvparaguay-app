@@ -7,12 +7,12 @@ desdeparaguay://telefuturo
 dailymotion://xak2neu?p=x1ilma&referer=https://trece.com.py/&embedder=https://trece.com.py/
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento" backup-url="dailymotion://k3C8CLhvjDCJadHcyD4?referer=https://www.unicanal.com.py/&embedder=https://www.unicanal.com.py/",Unicanal
 dailymotion://xak2lou?p=x1ilma&referer=https://www.unicanal.com.py/&embedder=https://www.unicanal.com.py/
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento",Latele
-https://copacotf.desdeparaguay.net/latele/latele_py_alta/playlist.m3u8?admin=tvaccion
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento" backup-url="https://tv.mitvparaguay.com/hls?id=latele_1&type=hls",Latele
+https://tv.mitvparaguay.com/hls?id=latele&type=hls
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias" backup-url="https://d2h2wh04y3aqtb.cloudfront.net/hls/qnxsy62odjyb/5_4/index.m3u8",C9N
 https://ddycmnicl95kp.cloudfront.net/live/qnxsy62odjyb/master.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias",NPY
-desdeparaguay://npy
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias" backup-url="https://tv.mitvparaguay.com/hls?id=npy_1&type=hls",NPY
+https://tv.mitvparaguay.com/hls?id=npy&type=hls
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Noticias",A24 Argentina
 https://g1.vxral-hor.transport.edge-access.net/a15/ngrp:a24-100056_all/a24-100056.m3u8|User-Agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Entretenimiento",América TV Argentina
@@ -20,21 +20,21 @@ https://prepublish.f.qaotic.net/a07/americahls-100056/playlist_720p.m3u8|User-Ag
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Deportes",El Garage TV (Argentina)
 https://stream1.sersat.com/hls/garagetv.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento",Gen
-desdeparaguay://gentv
+http://45.170.130.224:8000/play/a04j/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="General",TV Pública (Argentina)
 https://g5.vxral-hor.transport.edge-access.net/b16/ngrp:c7_vivo01_dai_source-20001_all/playlist.m3u8|User-Agent=Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Entretenimiento" backup-url="http://200.115.120.1:8000/play/ca016/index.m3u8|http://190.108.93.180:8000/play/a03n/index.m3u8|http://38.44.109.41:8003/play/a0ev/index.m3u8",Telefe Internacional (Argentina)
-http://45.170.130.224:8000/play/a03n/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Entretenimiento" backup-url="http://45.170.130.224:8000/play/a03n/index.m3u8|http://190.108.93.180:8000/play/a03n/index.m3u8|http://38.44.109.41:8003/play/a0ev/index.m3u8",Telefe Internacional (Argentina)
+http://200.115.120.1:8000/play/ca016/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento" backup-url="http://45.170.130.224:8000/play/a032/index.m3u8?hls",Paravisión
 http://45.170.130.224:8000/play/a032/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento",E40
-https://copacotf.desdeparaguay.net/e40tv/e40tv_py_alta/playlist.m3u8?admin=tvaccion
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento" backup-url="https://tv.mitvparaguay.com/hls?id=e40tv_1&type=hls",E40
+https://tv.mitvparaguay.com/hls?id=e40tv&type=hls
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias",Monumental TV
 desdeparaguay://monumentaltv
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias",Ñandutí
-https://zn1tf.desdeparaguay.net/nandutitv/nandutitv_alta/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias" backup-url="dailymotion://kQRS6ZAjGuMkByE4Mtc?referer=https://www.abc.com.py/&embedder=https://www.abc.com.py/",ABC-TV Paraguay
-http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/7.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias" backup-url="https://tv.mitvparaguay.com/hls?id=nanduti_1&type=hls",Ñandutí
+https://tv.mitvparaguay.com/hls?id=nanduti&type=hls
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias" backup-url="http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/7.m3u8",ABC-TV Paraguay
+dailymotion://kQRS6ZAjGuMkByE4Mtc?referer=https://www.abc.com.py/&embedder=https://www.abc.com.py/
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento",Canal Pro
 https://www.desde-paraguay.com/pro.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento",HEi Now
@@ -44,7 +44,7 @@ https://live.enhdtv.com:19360/nexthd/nexthd.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento" backup-url="https://www.desde-paraguay.com/pro.m3u8",Paraguay TV
 https://stream.paraguaytv.gov.py/memfs/bbe36fed-9b49-4d1d-adaa-4bd6d1b2e386.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento",Popu TV
-desdeparaguay://universotv
+https://5bf8041cb3fed.streamlock.net/TUUNIVERSOTV/TUUNIVERSOTV/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento",Productiva TV
 https://copacoradios.desdeparaguay.net/productivatv/productivatv_baja/playlist.m3u8?admin=nacion
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Noticias",Red Digital
@@ -60,15 +60,15 @@ http://mana.etnoselo.tv:80/live/GgvVQ9v62p/GvgYQGVmHD/1515.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Deportes" backup-url="http://88.212.15.19/live/test_arenasport_dva/playlist.m3u8",Arena Sport 2
 http://mana.etnoselo.tv:80/live/GgvVQ9v62p/GvgYQGVmHD/1514.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="México" group-title="Sports",Azteca Deportes Network
-http://181.119.66.28:8081/AZTECA-DEPORTES-HD/index.m3u8
+http://186.33.57.100:8000/play/a1x4/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Deportes",beIN Sports XTRA en Español
 https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Deportes",beIN Sports (USA)
 http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/31048/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Deportes",beIN Sports en Español (USA)
 http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/30015/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Deporte",Claro Sports
-https://dai.google.com/linear/hls/event/_OKWx76jT7mivD6d-25QAw/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Deporte" backup-url="http://45.171.64.30:6060/play/a00w/index.m3u8",Claro Sports
+https://jmp2.uk/plu-6320d2755e54db000783fd87.m3u8|Referer=https://www.clarosports.com/
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="España" group-title="Deportes",DAZN 1
 http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/31831/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="España" group-title="Deportes",DAZN 2
@@ -95,56 +95,56 @@ http://200.60.97.100:28888/play/a0c8/index.m3u8
 http://200.60.97.100:28888/play/a0c9/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Brasil" group-title="Sports",ESPN (Brasil)
 https://cdn-5.nxplay.com.br/ESPN/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Sports" backup-url="http://181.78.197.59:8000/play/a0ff/index.m3u8",ESPN (Argentina)
-http://181.78.197.59:8000/play/a07z/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://181.78.197.59:8000/play/a07z/index.m3u8",ESPN (Señal Principal)
-http://181.78.197.59:8000/play/a0ff/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Sports" backup-url="http://45.170.130.224:8000/play/a04l/index.m3u8",ESPN (Argentina)
+http://181.78.211.244:8005/play/a08q/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://181.78.211.244:8005/play/a08q/index.m3u8",ESPN (Señal Principal)
+http://45.170.130.224:8000/play/a04l/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Sports",ESPN 2 (Argentina)
 http://45.188.229.33:8000/play/a1ab/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="https://barinaslive1.boldmss.com/ESPN_2/ESPN_2.isml/ESPN_2.m3u8|http://38.44.109.41:8003/play/a0gd/index.m3u8|http://45.170.130.224:8000/play/a01x/index.m3u8",ESPN 2
-http://181.78.197.59:8000/play/a080/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://181.78.79.131:8000/play/a0qj",ESPN 2
+http://38.211.118.56:50002/play/a0fa/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Brasil" group-title="Sports",ESPN 2 (Brasil)
 https://cdn-5.nxplay.com.br/ESPN_2/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Sports" backup-url="http://45.170.130.224:8000/play/a03s/index.m3u8|http://181.78.197.59:8000/play/a081/index.m3u8",ESPN 3 (Argentina)
 http://190.108.93.180:8000/play/a032/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://190.108.93.180:8000/play/a032/index.m3u8|http://181.78.197.59:8000/play/a081/index.m3u8",ESPN 3
-http://45.170.130.224:8000/play/a03s/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://45.170.130.224:8000/play/a03s/index.m3u8|http://181.78.197.59:8000/play/a081/index.m3u8|http://181.78.79.131:8000/play/a0s6",ESPN 3
+http://190.108.93.180:8000/play/a032/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Brasil" group-title="Sports",ESPN 3 (Brasil)
 https://cdn-5.nxplay.com.br/ESPN_3/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://181.78.197.59:8000/play/a07n/index.m3u8|http://38.44.109.41:8003/play/a0i4/index.m3u8",ESPN 4
-https://barinaslive1.boldmss.com/ESPN_4/ESPN_4.isml/ESPN_4.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://181.78.79.131:8000/play/a0s9",ESPN 4
+http://38.250.174.39:8199/play/a03i/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Brasil" group-title="Sports",ESPN 4 (Brasil)
 https://cdn-5.nxplay.com.br/ESPN_4/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://38.44.109.41:8003/play/a0ge/index.m3u8|http://38.44.109.41:8003/play/a0g0/index.m3u8",ESPN 5
-http://181.78.197.59:8000/play/a074/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://38.44.109.41:8003/play/a0g7/index.m3u8|http://38.44.109.41:8003/play/a0gm/index.m3u8",ESPN 6
-http://181.78.197.59:8000/play/a08c/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://190.108.93.180:8000/play/a040/index.m3u8|http://45.188.229.33:8000/play/a1j0/index.m3u8|http://45.170.130.224:8000/play/a027/index.m3u8",ESPN 7
-http://181.78.197.59:8000/play/a06a/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports",ESPN 5
+http://181.78.79.131:8000/play/a0s5
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://181.78.79.131:8000/play/a0s3",ESPN 6
+http://38.250.174.39:8199/play/a01a/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports" backup-url="http://181.78.197.59:8000/play/a06a/index.m3u8|http://45.188.229.33:8000/play/a1j0/index.m3u8|http://45.170.130.224:8000/play/a027/index.m3u8|http://181.78.79.131:8000/play/a0s8",ESPN 7
+http://190.108.93.180:8000/play/a040/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Brasil" group-title="Sports",ESPN Extra (Brasil)
 http://hls1.sua.tv/live/espnextrafhd/s.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Sports" backup-url="http://190.128.214.97:64333/play/a00f/index.m3u8|http://181.209.38.115:8000/play/a00f/index.m3u8",ESPN Premium
-http://190.128.214.97:64333/play/a02i/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Sports" backup-url="http://190.128.214.97:64333/play/a02i/index.m3u8|http://190.128.214.97:64333/play/a00f/index.m3u8|http://181.78.79.131:8000/play/a0r2",ESPN Premium
+http://181.209.38.115:8000/play/a00f/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Sports",ESPN8: The Ocho
 https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",FIFA+ Spain (720p)
 https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Entretenimiento",FOX (Estados Unidos)
 https://aegis-cloudfront-1.tubi.video/8d9284ec-c451-4e51-a1d4-d16e5c8972af/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Deportes" backup-url="http://m3u.tvcluboficial.com/free/oct/oct/1114.m3u8",Fox Deportes
-https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/376.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Deportes" backup-url="https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/376.m3u8",Fox Deportes
+http://m3u.tvcluboficial.com/free/oct/oct/1114.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Deportes" backup-url="http://45.188.229.33:8000/play/a1dh/index.m3u8",Fox Sports 1
 http://138.59.227.20:8000/play/a085/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Deportes" backup-url="http://45.188.229.33:8000/play/a1b1/index.m3u8|http://45.188.229.33:8000/play/a1ae/index.m3u8",Fox Sports 2
-https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/10532.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Deportes" backup-url="https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/10532.m3u8|http://45.188.229.33:8000/play/a1ae/index.m3u8",Fox Sports 2
+http://45.188.229.33:8000/play/a1b1/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Deportes" backup-url="http://138.59.227.20:8000/play/a06y/index.m3u8",Fox Sports 3
 http://45.134.141.161:2200/ARG/FOX_Sports_3_Argentina_HD/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Deportes" backup-url="http://45.188.229.33:8000/play/a137/index.m3u8",TNT Sports
-http://138.59.227.20:8000/play/a06z/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" group-title="Deportes" backup-url="http://138.59.227.20:8000/play/a06z/index.m3u8",TNT Sports
+http://45.188.229.33:8000/play/a137/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Gran Bretaña" group-title="Deportes",TNT Sports 1 (Gran Bretaña)
 https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/1917.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Deportes",FS1 (Estados Unidos)
-http://190.11.225.124:5000/live/fs1_hd/playlist.m3u8
+http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",Golazo Network
 https://jmp2.uk/plu-63a0e33a45264d000850ed7e.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",GolTV Latinoamérica
@@ -189,14 +189,14 @@ http://89.187.179.148:826/1368/gXwiagaXda/120396
 https://mvg-mv-xumo.otteravision.com/mvg/mv/mv.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Deportes",Rally TV (Internacional)
 https://rally-tv-live.akamaized.net/hls/live/2117704/RallyTV-Pri/master.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",Real Madrid TV
-https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports" backup-url="http://88.212.15.50/live/real_madrid_tv/index.m3u8",Real Madrid TV
+http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/31847/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Sports",Red Bull TV (Español)
 https://886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-957-WORBLATAMESFAST-WHALETVPLUS/957/whaletvplus/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Italia" group-title="Deportes",SuperTennis (Italia)
 https://live-embed.supertennix.hiway.media/restreamer/supertennix_client/gpu-a-c0-16/restreamer/outgest/aa3673f1-e178-44a9-a947-ef41db73211a/manifest.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports" backup-url="https://rtve01p.origin.c21livecloud.com/live-origin/tdp-hls/bitrate_1.m3u8",Teledeporte (1080p)
-https://rtve01p.origin.c21livecloud.com/live-origin/tdp-hls/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",Teledeporte (1080p)
+http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/31857/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Deportes",Tennis Channel (Internacional)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlintl-lggb/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Argentina" backup-url="http://38.44.109.41:8003/play/a02l/index.m3u8|http://200.60.97.100:28888/play/a01c/index.m3u8|http://45.170.130.224:8000/play/a020/index.m3u8|http://181.209.38.115:8000/play/a02l/index.m3u8" group-title="Sports",TyC Sports
@@ -271,8 +271,8 @@ https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8
 https://amg00056-amg00056c6-rakuten-uk-3235.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Cooking",Andalucía Cocina (1080p)
 https://cloud.fastchannel.es/mic/manifiest/hls/acocina/acocina.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://media.elgourmet.com/web/ufwi0lvsd9_eg1500x500.webp" tvg-country="Argentina" group-title="Cooking" backup-url="http://138.121.15.230:9002/EL-GOURMET/index.m3u8",El Gourmet
-http://190.61.101.11:7050/play/a09s/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="https://media.elgourmet.com/web/ufwi0lvsd9_eg1500x500.webp" tvg-country="Argentina" group-title="Cooking" backup-url="http://190.61.101.11:7050/play/a09s/index.m3u8",El Gourmet
+http://138.121.15.230:9002/EL-GOURMET/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="México" group-title="Entretenimiento",Azteca Internacional (México)
 https://azt-mun.otteravision.com/azt/mun/mun.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Religious",CBN Español (1080p)
@@ -285,30 +285,30 @@ http://181.119.185.32:8000/play/a026/index.m3u8?hls
 http://187.245.231.226:8000/play/a0q0/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales",Discovery Home & Health (Español)
 http://187.245.231.226:8000/play/a0u5/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="http://45.170.130.224:8000/play/a011/index.m3u8",Cartoon Network (Latinoamérica)
-http://187.102.208.209:8000/play/a0b7/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil",Cartoonito (Latinoamérica)
-http://187.102.208.209:8000/play/a0bh/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="http://45.170.130.224:8000/play/a01r/index.m3u8",Disney Channel (Latinoamérica)
-http://187.102.208.209:8000/play/a09h/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/tracks-v1a3/mono.m3u8|http://45.167.1.138:8000/play/a00w",Cartoon Network (Latinoamérica)
+https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="https://streaming.onnethn.com/CARTOONITO/playlist.m3u8",Cartoonito (Latinoamérica)
+https://cdn-1.netplaygo.com.br/CARTOONITO/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="http://138.121.15.230:9002/DISNEY-CHANNEL/index.m3u8",Disney Channel (Latinoamérica)
+http://181.78.8.199:8000/play/a0dn/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="http://45.185.163.75:8000/play/a016/index.m3u8|http://45.170.130.224:8000/play/a01m/index.m3u8",Disney Junior (Latinoamérica)
 http://181.78.14.26:4000/play/a073/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil",Nickelodeon (Latinoamérica)
-http://45.170.130.224:8000/play/a00q/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="http://45.170.130.224:8000/play/a03p/index.m3u8",Nick Jr. (Latinoamérica)
-http://187.102.208.209:8000/play/a0b6/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="http://190.108.93.180:8000/play/a05s/index.m3u8|http://45.170.130.224:8000/play/a01a/index.m3u8",Discovery Kids (Español)
-http://187.102.208.209:8000/play/a0b8/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="http://45.170.130.224:8000/play/a01l/index.m3u8",Tooncast (Latinoamérica)
-http://187.102.208.209:8000/play/a0a9/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="http://181.224.255.210:8001/play/a0fm",Nickelodeon (Latinoamérica)
+http://190.93.224.42/NICK/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil",Nick Jr. (Latinoamérica)
+https://streaming.onnethn.com/NICK_JR/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="http://187.102.208.209:8000/play/a0b8/index.m3u8|http://45.170.130.224:8000/play/a01a/index.m3u8",Discovery Kids (Español)
+http://190.108.93.180:8000/play/a05s/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Infantil" backup-url="https://streaming.onnethn.com/TOONCAST/playlist.m3u8",Tooncast (Latinoamérica)
+http://170.83.16.50/TOONCAST/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://i.imgur.com/WxLHBwu.png" tvg-country="Estados Unidos" group-title="Infantil" backup-url="http://181.78.106.127:5000/play/a0sa/index.m3u8",BabyFirst TV (Español)
 https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="España" group-title="Infantil",Clan TVE (España - 1080p)
 https://lge-lgla2.otteravision.com/lge/lgcla/lgcla.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://gia.tv/streams/pptv/208314.png" tvg-country="Internacional" group-title="Infantil",Tom y Jerry (24/7)
-https://live20.bozztv.com/giatvplayout7/giatv-208314/playlist.m3u8
+https://183.giatvcdn.com/giatvplayout7/giatv-208314/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://gia.tv/streams/pptv/211465.png" tvg-country="México" group-title="Infantil",El Chavo TV (24/7)
-https://live20.bozztv.com/giatvplayout7/giatv-211465/playlist.m3u8
+https://183.giatvcdn.com/giatvplayout7/giatv-211465/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://i.imgur.com/m6y9AMe.png" tvg-country="Chile" group-title="Infantil",13 Kids (Chile - 1080p)
 https://origin.dpsgo.com/ssai/event/LhHrVtyeQkKZ-Ye_xEU75g/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://img-evg3.tv360.bitel.com.pe/peru-image/2026/01/06/04/1767647409377/6123aa5e7fc7.png" tvg-country="Perú" group-title="Infantil",Peques TV (1080p)
@@ -319,20 +319,20 @@ https://stmv6.voxtvhd.com.br/xtremacartoons/xtremacartoons/playlist.m3u8
 http://181.119.177.253:8000/play/a04k/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales",Discovery World (Español)
 http://187.245.231.226:8000/play/a0q1/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales" backup-url="http://187.102.208.209:8000/play/a0a5/index.m3u8|http://190.60.39.220:8000/play/a05r/index.m3u8",Discovery TLC (Español)
-http://45.170.130.224:8000/play/a024/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales" backup-url="http://45.170.130.224:8000/play/a024/index.m3u8|http://187.102.208.209:8000/play/a0a5/index.m3u8",Discovery TLC (Español)
+http://190.60.39.220:8000/play/a05r/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Religious",EWTN Spain & Latin America (720p)
 https://cdn3.wowza.com/1/SmVrQmZCUXZhVDgz/b3J3MFJv/hls/live/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Religious",Enlace (720p)
-https://livecdn.enlace.plus/enlace/smil:enlace-hd.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="España" group-title="Documentales",Historia (España)
-https://d1k3vzh2ivy22k.cloudfront.net/Historia1080.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Religious" backup-url="http://200.115.120.1:8000/play/ca114/index.m3u8|http://45.5.118.152:8000/play/a026/index.m3u8|http://138.121.15.230:9002/ENLACE/index.m3u8",Enlace (720p)
+https://livecdnusa.enlace.plus/enlace/0/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="España" group-title="Documentales" backup-url="https://jmp2.uk/plu-5de5758e1a30dc00094fcd6c.m3u8",Historia (España)
+https://d1k3vzh2ivy22k.cloudfront.net/Historia.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="España" group-title="Documentales",Historia y Vida
 https://jmp2.uk/plu-67517f923a61d40008c451f0.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales" backup-url="http://190.93.224.42/HISTORY-2/index.m3u8",History 2 (Latinoamérica)
-http://187.102.208.209:8000/play/a06b/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales" backup-url="http://190.93.224.42/HISTORY/index.m3u8",History Channel (Latinoamérica)
-http://187.102.208.209:8000/play/a08y/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales" backup-url="http://187.102.208.209:8000/play/a06b/index.m3u8",History 2 (Latinoamérica)
+http://190.93.224.42/HISTORY-2/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales" backup-url="http://187.102.208.209:8000/play/a08y/index.m3u8",History Channel (Latinoamérica)
+http://190.93.224.42/HISTORY/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales",Investigation Discovery (ID) (Español)
 http://187.245.231.226:8000/play/a0q4/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="México" group-title="Entretenimiento",Las Estrellas (México) [Geo-blocked]
@@ -353,8 +353,8 @@ https://jmp2.uk/plu-61cd7b49543066000713b620.m3u8
 https://jmp2.uk/plu-5dd85eac039bba0009e86d1d.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales",RT Documentary (Internacional)
 https://rt-rtd.rttv.com/live/rtdoc/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="España" group-title="Entretenimiento" backup-url="https://ztnr.rtve.es/ztnr/1694255.m3u8",RTVE La 1
-http://45.170.130.224:8000/play/a016/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="España" group-title="Entretenimiento" backup-url="http://45.170.130.224:8000/play/a016/index.m3u8",RTVE La 1
+https://ztnr.rtve.es/ztnr/1694255.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="España" group-title="Entretenimiento",Runtime Cine y Series
 https://run-rt-uh-roku.otteravision.com/run/rt_uh/rt_uh.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales",Smithsonian Channel (Español)
@@ -363,14 +363,14 @@ https://jmp2.uk/plu-63a084934734f30007457b2c.m3u8
 http://hls1.sua.tv/live/globotvbahiafhdbr2/s.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Entretenimiento",Telemundo (Estados Unidos)
 https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream1/master.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Entretenimiento" backup-url="http://89.187.179.148:826/1368/gXwiagaXda/1489|http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/index.m3u8",Paramount+ (Estados Unidos)
-http://89.187.179.148:826/1368/gXwiagaXda/110770
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Entretenimiento" backup-url="http://89.187.179.148:826/1368/gXwiagaXda/110770|http://89.187.179.148:826/1368/gXwiagaXda/1489",Paramount+ (Estados Unidos)
+http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Documentales",Terra Mater WILD (Inglés)
 https://53ff3982.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9UZXJyYU1hdGVyV2lsZF9ITFM/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Europa" group-title="Documentales",The Fishing & Hunting Channel
-http://88.212.15.19/live/test_fishing_hunting/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Europa" group-title="Documentales" backup-url="http://88.212.7.14/live/test_fishing_hunting/playlist.m3u8",The Fishing & Hunting Channel
+http://88.212.7.14/live/fishing_hun/index.m3u8|User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Reino Unido" group-title="Entretenimiento",Top Gear (24/7)
-https://aegis-cloudfront-1.tubi.video/33ccaca5-a666-4b28-8578-55a9ab9f06d5/playlist.m3u8
+https://jmp2.uk/plu-636adc255bcf470007d6e0e2.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Estados Unidos" group-title="Entretenimiento",Universo (Estados Unidos)
 http://187.102.210.46/universo/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Internacional" group-title="Entretenimiento",Westv on Streaming
@@ -390,7 +390,7 @@ https://tls-cl.cdnz.cl/aeradio/live/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="News",AMX Noticias (720p) [Not 24/7]
 https://5e50264bd6766.streamlock.net/mexiquense2/videomexiquense2/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="News",ATV+ (720p)
-https://d2qsan2ut81n2k.cloudfront.net/live/77eece7f-8de5-4406-9f7e-7be16d81f2ce/ts:abr.m3u8
+http://190.93.224.42/ATV-PLUS/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",Activa TV (720p)
 https://streamtv.mediasector.es/hls/activatv/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="General",Aire de Santa Fe (1080p)
@@ -482,7 +482,7 @@ https://627bb251f23c7.streamlock.net:444/EBNTELEVISION/EBNTELEVISION/playlist.m3
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Religious",Ebenezer TV (1080p)
 https://5e85d90130e77.streamlock.net/6010/ngrp:6010_all/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",El Sol Network TV (1080p)
-https://tv.wracanal10.com:3025/live/elsoltvlive.m3u8
+https://streamtv.wnetwork.app/elsolnetworktv.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento",En Lengua de Senas TV
 https://cloudtv.streaming.com.py/lenguasdesenas/lenguasdesenas/chunklist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="News",Exitosa TV (720p) [Not 24/7]
@@ -544,7 +544,7 @@ https://www.desde-paraguay.com/mega.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",MegaBox (720p) [Not 24/7]
 https://hdbox.chunklistv.com/live?stream=megabox
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",Memorias TV Classic (480p) [Geo-blocked]
-https://video.xtrematv.com:3576/live/memoriasclassiclive.m3u8
+http://190.60.41.52:25000/play/a050/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",Metropoli Medios TV (720p)
 https://eu1.servers10.com:8081/8214/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",Mi Gente TV (720p) [Geo-blocked]
@@ -617,8 +617,8 @@ https://video.wilohosting.com:19360/radiociudadtv/radiociudadtv.m3u8
 https://www.streaming507.net:19360/videoradiohogar/videoradiohogar.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",Radio Imagen 105.1 FM (720p) [Not 24/7]
 https://streaming.imagenfm105-1.com/hls/stream.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="News",Radio Isla TV (720p)
-https://59a564764e2b6.streamlock.net/palestra/palestra/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="News" backup-url="https://59d39900ebfb8.streamlock.net/islatv/islatv/playlist.m3u8",Radio Isla TV (720p)
+https://panel2.videocontentstreaming.com/live/4fd37e086394ac7e11a87acbc55e8f91.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",Radio Javan TV (1080p)
 https://rjtvhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Radio TV",Radio Nacional del Paraguay
@@ -685,8 +685,8 @@ https://mblesmain01.telesur.ultrabase.net/mbliveMain/hd/playlist.m3u8
 https://tls-cl.cdnz.cl/televida/live/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Religious",Televida (1080p) [Not 24/7]
 https://cnn.hostlagarto.com/televida/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Religious",Trece España (1080p)
-http://92.176.119.180:2095/play/a179
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Religious" backup-url="https://play.cdn.enetres.net/091DB7AFBD77442B9BA2F141DCC182F5021/live.smil/playlist.m3u8",Trece España (1080p)
+https://play.cdn.enetres.net/091DB7AFBD77442B9BA2F141DCC182F5021/021/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Sports",TyC Sports USA
 http://200.60.97.100:28888/play/a01c/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Culture;Education;News",UMSA TVU LP (720p)
@@ -698,7 +698,7 @@ https://video.hostingcaaguazu.com:19360/uniradiotv/uniradiotv.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" tvg-country="Paraguay" group-title="Entretenimiento",UnionTV
 https://tigocloud.desdeparaguay.net/800tv/800tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",V Classic TV (720p)
-https://5eaccbab48461.streamlock.net:1936/8112/8112/playlist.m3u8
+http://186.148.196.100:8000/play/a02z
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",V2BEAT (720p) [Not 24/7]
 https://abr.de1se01.v2beat.live/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Music",VM Latino (720p) [Not 24/7]

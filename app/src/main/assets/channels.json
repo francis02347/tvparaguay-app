@@ -38,11 +38,12 @@
     },
     {
       "name": "Latele",
-      "url": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/playlist.m3u8?admin=tvaccion",
-      "raw_url": "https://copacotf.desdeparaguay.net/latele/latele_py_alta/playlist.m3u8?admin=tvaccion",
+      "url": "https://tv.mitvparaguay.com/hls?id=latele&type=hls",
+      "raw_url": "https://tv.mitvparaguay.com/hls?id=latele&type=hls",
       "logo": "",
       "category": "Nacionales (Paraguay)",
-      "number": 5
+      "number": 5,
+      "backup_url": "https://tv.mitvparaguay.com/hls?id=latele_1&type=hls"
     },
     {
       "name": "C9N",
@@ -55,11 +56,12 @@
     },
     {
       "name": "NPY",
-      "url": "desdeparaguay://npy",
-      "raw_url": "desdeparaguay://npy",
+      "url": "https://tv.mitvparaguay.com/hls?id=npy&type=hls",
+      "raw_url": "https://tv.mitvparaguay.com/hls?id=npy&type=hls",
       "logo": "",
       "category": "Nacionales (Paraguay)",
-      "number": 7
+      "number": 7,
+      "backup_url": "https://tv.mitvparaguay.com/hls?id=npy_1&type=hls"
     },
     {
       "name": "A24 Argentina",
@@ -87,8 +89,8 @@
     },
     {
       "name": "Gen",
-      "url": "desdeparaguay://gentv",
-      "raw_url": "desdeparaguay://gentv",
+      "url": "http://45.170.130.224:8000/play/a04j/index.m3u8",
+      "raw_url": "http://45.170.130.224:8000/play/a04j/index.m3u8",
       "logo": "",
       "category": "Nacionales (Paraguay)",
       "number": 11
@@ -103,12 +105,12 @@
     },
     {
       "name": "Telefe Internacional (Argentina)",
-      "url": "http://45.170.130.224:8000/play/a03n/index.m3u8",
-      "raw_url": "http://45.170.130.224:8000/play/a03n/index.m3u8",
+      "url": "http://200.115.120.1:8000/play/ca016/index.m3u8",
+      "raw_url": "http://200.115.120.1:8000/play/ca016/index.m3u8",
       "logo": "",
       "category": "Nacionales (Paraguay)",
       "number": 13,
-      "backup_url": "http://200.115.120.1:8000/play/ca016/index.m3u8|http://190.108.93.180:8000/play/a03n/index.m3u8|http://38.44.109.41:8003/play/a0ev/index.m3u8"
+      "backup_url": "http://45.170.130.224:8000/play/a03n/index.m3u8|http://190.108.93.180:8000/play/a03n/index.m3u8|http://38.44.109.41:8003/play/a0ev/index.m3u8"
     },
     {
       "name": "Paravisión",
@@ -121,11 +123,12 @@
     },
     {
       "name": "E40",
-      "url": "https://copacotf.desdeparaguay.net/e40tv/e40tv_py_alta/playlist.m3u8?admin=tvaccion",
-      "raw_url": "https://copacotf.desdeparaguay.net/e40tv/e40tv_py_alta/playlist.m3u8?admin=tvaccion",
+      "url": "https://tv.mitvparaguay.com/hls?id=e40tv&type=hls",
+      "raw_url": "https://tv.mitvparaguay.com/hls?id=e40tv&type=hls",
       "logo": "",
       "category": "Nacionales (Paraguay)",
-      "number": 15
+      "number": 15,
+      "backup_url": "https://tv.mitvparaguay.com/hls?id=e40tv_1&type=hls"
     },
     {
       "name": "Monumental TV",
@@ -137,20 +140,21 @@
     },
     {
       "name": "Ñandutí",
-      "url": "https://zn1tf.desdeparaguay.net/nandutitv/nandutitv_alta/playlist.m3u8",
-      "raw_url": "https://zn1tf.desdeparaguay.net/nandutitv/nandutitv_alta/playlist.m3u8",
+      "url": "https://tv.mitvparaguay.com/hls?id=nanduti&type=hls",
+      "raw_url": "https://tv.mitvparaguay.com/hls?id=nanduti&type=hls",
       "logo": "",
       "category": "Nacionales (Paraguay)",
-      "number": 17
+      "number": 17,
+      "backup_url": "https://tv.mitvparaguay.com/hls?id=nanduti_1&type=hls"
     },
     {
       "name": "ABC-TV Paraguay",
-      "url": "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/7.m3u8",
-      "raw_url": "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/7.m3u8",
+      "url": "dailymotion://kQRS6ZAjGuMkByE4Mtc?referer=https://www.abc.com.py/&embedder=https://www.abc.com.py/",
+      "raw_url": "dailymotion://kQRS6ZAjGuMkByE4Mtc?referer=https://www.abc.com.py/&embedder=https://www.abc.com.py/",
       "logo": "",
       "category": "Nacionales (Paraguay)",
       "number": 18,
-      "backup_url": "dailymotion://kQRS6ZAjGuMkByE4Mtc?referer=https://www.abc.com.py/&embedder=https://www.abc.com.py/"
+      "backup_url": "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/7.m3u8"
     },
     {
       "name": "Canal Pro",
@@ -187,8 +191,8 @@
     },
     {
       "name": "Popu TV",
-      "url": "desdeparaguay://universotv",
-      "raw_url": "desdeparaguay://universotv",
+      "url": "https://5bf8041cb3fed.streamlock.net/TUUNIVERSOTV/TUUNIVERSOTV/playlist.m3u8",
+      "raw_url": "https://5bf8041cb3fed.streamlock.net/TUUNIVERSOTV/TUUNIVERSOTV/playlist.m3u8",
       "logo": "",
       "category": "Nacionales (Paraguay)",
       "number": 23
@@ -254,8 +258,8 @@
     },
     {
       "name": "Azteca Deportes Network",
-      "url": "http://181.119.66.28:8081/AZTECA-DEPORTES-HD/index.m3u8",
-      "raw_url": "http://181.119.66.28:8081/AZTECA-DEPORTES-HD/index.m3u8",
+      "url": "http://186.33.57.100:8000/play/a1x4/index.m3u8",
+      "raw_url": "http://186.33.57.100:8000/play/a1x4/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 31
@@ -286,11 +290,12 @@
     },
     {
       "name": "Claro Sports",
-      "url": "https://dai.google.com/linear/hls/event/_OKWx76jT7mivD6d-25QAw/master.m3u8",
-      "raw_url": "https://dai.google.com/linear/hls/event/_OKWx76jT7mivD6d-25QAw/master.m3u8",
+      "url": "https://jmp2.uk/plu-6320d2755e54db000783fd87.m3u8|Referer=https://www.clarosports.com/",
+      "raw_url": "https://jmp2.uk/plu-6320d2755e54db000783fd87.m3u8|Referer=https://www.clarosports.com/",
       "logo": "",
       "category": "Deportes",
-      "number": 35
+      "number": 35,
+      "backup_url": "http://45.171.64.30:6060/play/a00w/index.m3u8"
     },
     {
       "name": "DAZN 1",
@@ -400,21 +405,21 @@
     },
     {
       "name": "ESPN (Argentina)",
-      "url": "http://181.78.197.59:8000/play/a07z/index.m3u8",
-      "raw_url": "http://181.78.197.59:8000/play/a07z/index.m3u8",
+      "url": "http://181.78.211.244:8005/play/a08q/index.m3u8",
+      "raw_url": "http://181.78.211.244:8005/play/a08q/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 49,
-      "backup_url": "http://181.78.197.59:8000/play/a0ff/index.m3u8"
+      "backup_url": "http://45.170.130.224:8000/play/a04l/index.m3u8"
     },
     {
       "name": "ESPN (Señal Principal)",
-      "url": "http://181.78.197.59:8000/play/a0ff/index.m3u8",
-      "raw_url": "http://181.78.197.59:8000/play/a0ff/index.m3u8",
+      "url": "http://45.170.130.224:8000/play/a04l/index.m3u8",
+      "raw_url": "http://45.170.130.224:8000/play/a04l/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 50,
-      "backup_url": "http://181.78.197.59:8000/play/a07z/index.m3u8"
+      "backup_url": "http://181.78.211.244:8005/play/a08q/index.m3u8"
     },
     {
       "name": "ESPN 2 (Argentina)",
@@ -426,12 +431,12 @@
     },
     {
       "name": "ESPN 2",
-      "url": "http://181.78.197.59:8000/play/a080/index.m3u8",
-      "raw_url": "http://181.78.197.59:8000/play/a080/index.m3u8",
+      "url": "http://38.211.118.56:50002/play/a0fa/index.m3u8",
+      "raw_url": "http://38.211.118.56:50002/play/a0fa/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 52,
-      "backup_url": "https://barinaslive1.boldmss.com/ESPN_2/ESPN_2.isml/ESPN_2.m3u8|http://38.44.109.41:8003/play/a0gd/index.m3u8|http://45.170.130.224:8000/play/a01x/index.m3u8"
+      "backup_url": "http://181.78.79.131:8000/play/a0qj"
     },
     {
       "name": "ESPN 2 (Brasil)",
@@ -452,12 +457,12 @@
     },
     {
       "name": "ESPN 3",
-      "url": "http://45.170.130.224:8000/play/a03s/index.m3u8",
-      "raw_url": "http://45.170.130.224:8000/play/a03s/index.m3u8",
+      "url": "http://190.108.93.180:8000/play/a032/index.m3u8",
+      "raw_url": "http://190.108.93.180:8000/play/a032/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 55,
-      "backup_url": "http://190.108.93.180:8000/play/a032/index.m3u8|http://181.78.197.59:8000/play/a081/index.m3u8"
+      "backup_url": "http://45.170.130.224:8000/play/a03s/index.m3u8|http://181.78.197.59:8000/play/a081/index.m3u8|http://181.78.79.131:8000/play/a0s6"
     },
     {
       "name": "ESPN 3 (Brasil)",
@@ -469,12 +474,12 @@
     },
     {
       "name": "ESPN 4",
-      "url": "https://barinaslive1.boldmss.com/ESPN_4/ESPN_4.isml/ESPN_4.m3u8",
-      "raw_url": "https://barinaslive1.boldmss.com/ESPN_4/ESPN_4.isml/ESPN_4.m3u8",
+      "url": "http://38.250.174.39:8199/play/a03i/index.m3u8",
+      "raw_url": "http://38.250.174.39:8199/play/a03i/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 57,
-      "backup_url": "http://181.78.197.59:8000/play/a07n/index.m3u8|http://38.44.109.41:8003/play/a0i4/index.m3u8"
+      "backup_url": "http://181.78.79.131:8000/play/a0s9"
     },
     {
       "name": "ESPN 4 (Brasil)",
@@ -486,30 +491,29 @@
     },
     {
       "name": "ESPN 5",
-      "url": "http://181.78.197.59:8000/play/a074/index.m3u8",
-      "raw_url": "http://181.78.197.59:8000/play/a074/index.m3u8",
+      "url": "http://181.78.79.131:8000/play/a0s5",
+      "raw_url": "http://181.78.79.131:8000/play/a0s5",
       "logo": "",
       "category": "Deportes",
-      "number": 59,
-      "backup_url": "http://38.44.109.41:8003/play/a0ge/index.m3u8|http://38.44.109.41:8003/play/a0g0/index.m3u8"
+      "number": 59
     },
     {
       "name": "ESPN 6",
-      "url": "http://181.78.197.59:8000/play/a08c/index.m3u8",
-      "raw_url": "http://181.78.197.59:8000/play/a08c/index.m3u8",
+      "url": "http://38.250.174.39:8199/play/a01a/index.m3u8",
+      "raw_url": "http://38.250.174.39:8199/play/a01a/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 60,
-      "backup_url": "http://38.44.109.41:8003/play/a0g7/index.m3u8|http://38.44.109.41:8003/play/a0gm/index.m3u8"
+      "backup_url": "http://181.78.79.131:8000/play/a0s3"
     },
     {
       "name": "ESPN 7",
-      "url": "http://181.78.197.59:8000/play/a06a/index.m3u8",
-      "raw_url": "http://181.78.197.59:8000/play/a06a/index.m3u8",
+      "url": "http://190.108.93.180:8000/play/a040/index.m3u8",
+      "raw_url": "http://190.108.93.180:8000/play/a040/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 61,
-      "backup_url": "http://190.108.93.180:8000/play/a040/index.m3u8|http://45.188.229.33:8000/play/a1j0/index.m3u8|http://45.170.130.224:8000/play/a027/index.m3u8"
+      "backup_url": "http://181.78.197.59:8000/play/a06a/index.m3u8|http://45.188.229.33:8000/play/a1j0/index.m3u8|http://45.170.130.224:8000/play/a027/index.m3u8|http://181.78.79.131:8000/play/a0s8"
     },
     {
       "name": "ESPN Extra (Brasil)",
@@ -521,12 +525,12 @@
     },
     {
       "name": "ESPN Premium",
-      "url": "http://190.128.214.97:64333/play/a02i/index.m3u8",
-      "raw_url": "http://190.128.214.97:64333/play/a02i/index.m3u8",
+      "url": "http://181.209.38.115:8000/play/a00f/index.m3u8",
+      "raw_url": "http://181.209.38.115:8000/play/a00f/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 63,
-      "backup_url": "http://190.128.214.97:64333/play/a00f/index.m3u8|http://181.209.38.115:8000/play/a00f/index.m3u8"
+      "backup_url": "http://190.128.214.97:64333/play/a02i/index.m3u8|http://190.128.214.97:64333/play/a00f/index.m3u8|http://181.78.79.131:8000/play/a0r2"
     },
     {
       "name": "ESPN8: The Ocho",
@@ -554,12 +558,12 @@
     },
     {
       "name": "Fox Deportes",
-      "url": "https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/376.m3u8",
-      "raw_url": "https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/376.m3u8",
+      "url": "http://m3u.tvcluboficial.com/free/oct/oct/1114.m3u8",
+      "raw_url": "http://m3u.tvcluboficial.com/free/oct/oct/1114.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 67,
-      "backup_url": "http://m3u.tvcluboficial.com/free/oct/oct/1114.m3u8"
+      "backup_url": "https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/376.m3u8"
     },
     {
       "name": "Fox Sports 1",
@@ -572,12 +576,12 @@
     },
     {
       "name": "Fox Sports 2",
-      "url": "https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/10532.m3u8",
-      "raw_url": "https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/10532.m3u8",
+      "url": "http://45.188.229.33:8000/play/a1b1/index.m3u8",
+      "raw_url": "http://45.188.229.33:8000/play/a1b1/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 69,
-      "backup_url": "http://45.188.229.33:8000/play/a1b1/index.m3u8|http://45.188.229.33:8000/play/a1ae/index.m3u8"
+      "backup_url": "https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/10532.m3u8|http://45.188.229.33:8000/play/a1ae/index.m3u8"
     },
     {
       "name": "Fox Sports 3",
@@ -590,12 +594,12 @@
     },
     {
       "name": "TNT Sports",
-      "url": "http://138.59.227.20:8000/play/a06z/index.m3u8",
-      "raw_url": "http://138.59.227.20:8000/play/a06z/index.m3u8",
+      "url": "http://45.188.229.33:8000/play/a137/index.m3u8",
+      "raw_url": "http://45.188.229.33:8000/play/a137/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 71,
-      "backup_url": "http://45.188.229.33:8000/play/a137/index.m3u8"
+      "backup_url": "http://138.59.227.20:8000/play/a06z/index.m3u8"
     },
     {
       "name": "TNT Sports 1 (Gran Bretaña)",
@@ -607,8 +611,8 @@
     },
     {
       "name": "FS1 (Estados Unidos)",
-      "url": "http://190.11.225.124:5000/live/fs1_hd/playlist.m3u8",
-      "raw_url": "http://190.11.225.124:5000/live/fs1_hd/playlist.m3u8",
+      "url": "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8",
+      "raw_url": "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8",
       "logo": "",
       "category": "Deportes",
       "number": 73
@@ -791,11 +795,12 @@
     },
     {
       "name": "Real Madrid TV",
-      "url": "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8",
-      "raw_url": "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8",
+      "url": "http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/31847/index.m3u8",
+      "raw_url": "http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/31847/index.m3u8",
       "logo": "",
       "category": "Deportes",
-      "number": 96
+      "number": 96,
+      "backup_url": "http://88.212.15.50/live/real_madrid_tv/index.m3u8"
     },
     {
       "name": "Red Bull TV (Español)",
@@ -815,12 +820,11 @@
     },
     {
       "name": "Teledeporte (1080p)",
-      "url": "https://rtve01p.origin.c21livecloud.com/live-origin/tdp-hls/master.m3u8",
-      "raw_url": "https://rtve01p.origin.c21livecloud.com/live-origin/tdp-hls/master.m3u8",
+      "url": "http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/31857/index.m3u8",
+      "raw_url": "http://9c54a664.edemist.com/iptv/VAELY9WB8FTQNL/31857/index.m3u8",
       "logo": "",
       "category": "Deportes",
-      "number": 99,
-      "backup_url": "https://rtve01p.origin.c21livecloud.com/live-origin/tdp-hls/bitrate_1.m3u8"
+      "number": 99
     },
     {
       "name": "Tennis Channel (Internacional)",
@@ -1121,12 +1125,12 @@
     },
     {
       "name": "El Gourmet",
-      "url": "http://190.61.101.11:7050/play/a09s/index.m3u8",
-      "raw_url": "http://190.61.101.11:7050/play/a09s/index.m3u8",
+      "url": "http://138.121.15.230:9002/EL-GOURMET/index.m3u8",
+      "raw_url": "http://138.121.15.230:9002/EL-GOURMET/index.m3u8",
       "logo": "https://media.elgourmet.com/web/ufwi0lvsd9_eg1500x500.webp",
       "category": "Internacionales",
       "number": 137,
-      "backup_url": "http://138.121.15.230:9002/EL-GOURMET/index.m3u8"
+      "backup_url": "http://190.61.101.11:7050/play/a09s/index.m3u8"
     },
     {
       "name": "Azteca Internacional (México)",
@@ -1180,26 +1184,27 @@
     },
     {
       "name": "Cartoon Network (Latinoamérica)",
-      "url": "http://187.102.208.209:8000/play/a0b7/index.m3u8",
-      "raw_url": "http://187.102.208.209:8000/play/a0b7/index.m3u8",
-      "backup_url": "http://45.170.130.224:8000/play/a011/index.m3u8",
+      "url": "https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/tracks-v1a1/mono.m3u8",
+      "raw_url": "https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/tracks-v1a1/mono.m3u8",
+      "backup_url": "https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/tracks-v1a3/mono.m3u8|http://45.167.1.138:8000/play/a00w",
       "logo": "",
       "category": "Infantil",
       "number": 144
     },
     {
       "name": "Cartoonito (Latinoamérica)",
-      "url": "http://187.102.208.209:8000/play/a0bh/index.m3u8",
-      "raw_url": "http://187.102.208.209:8000/play/a0bh/index.m3u8",
+      "url": "https://cdn-1.netplaygo.com.br/CARTOONITO/playlist.m3u8",
+      "raw_url": "https://cdn-1.netplaygo.com.br/CARTOONITO/playlist.m3u8",
       "logo": "",
       "category": "Infantil",
-      "number": 145
+      "number": 145,
+      "backup_url": "https://streaming.onnethn.com/CARTOONITO/playlist.m3u8"
     },
     {
       "name": "Disney Channel (Latinoamérica)",
-      "url": "http://187.102.208.209:8000/play/a09h/index.m3u8",
-      "raw_url": "http://187.102.208.209:8000/play/a09h/index.m3u8",
-      "backup_url": "http://45.170.130.224:8000/play/a01r/index.m3u8",
+      "url": "http://181.78.8.199:8000/play/a0dn/index.m3u8",
+      "raw_url": "http://181.78.8.199:8000/play/a0dn/index.m3u8",
+      "backup_url": "http://138.121.15.230:9002/DISNEY-CHANNEL/index.m3u8",
       "logo": "",
       "category": "Infantil",
       "number": 146
@@ -1215,35 +1220,35 @@
     },
     {
       "name": "Nickelodeon (Latinoamérica)",
-      "url": "http://45.170.130.224:8000/play/a00q/index.m3u8",
-      "raw_url": "http://45.170.130.224:8000/play/a00q/index.m3u8",
+      "url": "http://190.93.224.42/NICK/index.m3u8",
+      "raw_url": "http://190.93.224.42/NICK/index.m3u8",
       "logo": "",
       "category": "Infantil",
-      "number": 148
+      "number": 148,
+      "backup_url": "http://181.224.255.210:8001/play/a0fm"
     },
     {
       "name": "Nick Jr. (Latinoamérica)",
-      "url": "http://187.102.208.209:8000/play/a0b6/index.m3u8",
-      "raw_url": "http://187.102.208.209:8000/play/a0b6/index.m3u8",
-      "backup_url": "http://45.170.130.224:8000/play/a03p/index.m3u8",
+      "url": "https://streaming.onnethn.com/NICK_JR/playlist.m3u8",
+      "raw_url": "https://streaming.onnethn.com/NICK_JR/playlist.m3u8",
       "logo": "",
       "category": "Infantil",
       "number": 149
     },
     {
       "name": "Discovery Kids (Español)",
-      "url": "http://187.102.208.209:8000/play/a0b8/index.m3u8",
-      "raw_url": "http://187.102.208.209:8000/play/a0b8/index.m3u8",
-      "backup_url": "http://190.108.93.180:8000/play/a05s/index.m3u8|http://45.170.130.224:8000/play/a01a/index.m3u8",
+      "url": "http://190.108.93.180:8000/play/a05s/index.m3u8",
+      "raw_url": "http://190.108.93.180:8000/play/a05s/index.m3u8",
+      "backup_url": "http://187.102.208.209:8000/play/a0b8/index.m3u8|http://45.170.130.224:8000/play/a01a/index.m3u8",
       "logo": "",
       "category": "Infantil",
       "number": 150
     },
     {
       "name": "Tooncast (Latinoamérica)",
-      "url": "http://187.102.208.209:8000/play/a0a9/index.m3u8",
-      "raw_url": "http://187.102.208.209:8000/play/a0a9/index.m3u8",
-      "backup_url": "http://45.170.130.224:8000/play/a01l/index.m3u8",
+      "url": "http://170.83.16.50/TOONCAST/index.m3u8",
+      "raw_url": "http://170.83.16.50/TOONCAST/index.m3u8",
+      "backup_url": "https://streaming.onnethn.com/TOONCAST/playlist.m3u8",
       "logo": "",
       "category": "Infantil",
       "number": 151
@@ -1267,16 +1272,16 @@
     },
     {
       "name": "Tom y Jerry (24/7)",
-      "url": "https://live20.bozztv.com/giatvplayout7/giatv-208314/playlist.m3u8",
-      "raw_url": "https://live20.bozztv.com/giatvplayout7/giatv-208314/playlist.m3u8",
+      "url": "https://183.giatvcdn.com/giatvplayout7/giatv-208314/playlist.m3u8",
+      "raw_url": "https://183.giatvcdn.com/giatvplayout7/giatv-208314/playlist.m3u8",
       "logo": "https://gia.tv/streams/pptv/208314.png",
       "category": "Infantil",
       "number": 154
     },
     {
       "name": "El Chavo TV (24/7)",
-      "url": "https://live20.bozztv.com/giatvplayout7/giatv-211465/playlist.m3u8",
-      "raw_url": "https://live20.bozztv.com/giatvplayout7/giatv-211465/playlist.m3u8",
+      "url": "https://183.giatvcdn.com/giatvplayout7/giatv-211465/playlist.m3u8",
+      "raw_url": "https://183.giatvcdn.com/giatvplayout7/giatv-211465/playlist.m3u8",
       "logo": "https://gia.tv/streams/pptv/211465.png",
       "category": "Infantil",
       "number": 155
@@ -1323,12 +1328,12 @@
     },
     {
       "name": "Discovery TLC (Español)",
-      "url": "http://45.170.130.224:8000/play/a024/index.m3u8",
-      "raw_url": "http://45.170.130.224:8000/play/a024/index.m3u8",
+      "url": "http://190.60.39.220:8000/play/a05r/index.m3u8",
+      "raw_url": "http://190.60.39.220:8000/play/a05r/index.m3u8",
       "logo": "",
       "category": "Internacionales",
       "number": 161,
-      "backup_url": "http://187.102.208.209:8000/play/a0a5/index.m3u8|http://190.60.39.220:8000/play/a05r/index.m3u8"
+      "backup_url": "http://45.170.130.224:8000/play/a024/index.m3u8|http://187.102.208.209:8000/play/a0a5/index.m3u8"
     },
     {
       "name": "EWTN Spain & Latin America (720p)",
@@ -1340,19 +1345,21 @@
     },
     {
       "name": "Enlace (720p)",
-      "url": "https://livecdn.enlace.plus/enlace/smil:enlace-hd.smil/playlist.m3u8",
-      "raw_url": "https://livecdn.enlace.plus/enlace/smil:enlace-hd.smil/playlist.m3u8",
+      "url": "https://livecdnusa.enlace.plus/enlace/0/index.m3u8",
+      "raw_url": "https://livecdnusa.enlace.plus/enlace/0/index.m3u8",
       "logo": "",
       "category": "Internacionales",
-      "number": 163
+      "number": 163,
+      "backup_url": "http://200.115.120.1:8000/play/ca114/index.m3u8|http://45.5.118.152:8000/play/a026/index.m3u8|http://138.121.15.230:9002/ENLACE/index.m3u8"
     },
     {
       "name": "Historia (España)",
-      "url": "https://d1k3vzh2ivy22k.cloudfront.net/Historia1080.m3u8",
-      "raw_url": "https://d1k3vzh2ivy22k.cloudfront.net/Historia1080.m3u8",
+      "url": "https://d1k3vzh2ivy22k.cloudfront.net/Historia.m3u8",
+      "raw_url": "https://d1k3vzh2ivy22k.cloudfront.net/Historia.m3u8",
       "logo": "",
       "category": "Internacionales",
-      "number": 164
+      "number": 164,
+      "backup_url": "https://jmp2.uk/plu-5de5758e1a30dc00094fcd6c.m3u8"
     },
     {
       "name": "Historia y Vida",
@@ -1364,21 +1371,21 @@
     },
     {
       "name": "History 2 (Latinoamérica)",
-      "url": "http://187.102.208.209:8000/play/a06b/index.m3u8",
-      "raw_url": "http://187.102.208.209:8000/play/a06b/index.m3u8",
+      "url": "http://190.93.224.42/HISTORY-2/index.m3u8",
+      "raw_url": "http://190.93.224.42/HISTORY-2/index.m3u8",
       "logo": "",
       "category": "Internacionales",
       "number": 166,
-      "backup_url": "http://190.93.224.42/HISTORY-2/index.m3u8"
+      "backup_url": "http://187.102.208.209:8000/play/a06b/index.m3u8"
     },
     {
       "name": "History Channel (Latinoamérica)",
-      "url": "http://187.102.208.209:8000/play/a08y/index.m3u8",
-      "raw_url": "http://187.102.208.209:8000/play/a08y/index.m3u8",
+      "url": "http://190.93.224.42/HISTORY/index.m3u8",
+      "raw_url": "http://190.93.224.42/HISTORY/index.m3u8",
       "logo": "",
       "category": "Internacionales",
       "number": 167,
-      "backup_url": "http://190.93.224.42/HISTORY/index.m3u8"
+      "backup_url": "http://187.102.208.209:8000/play/a08y/index.m3u8"
     },
     {
       "name": "Investigation Discovery (ID) (Español)",
@@ -1463,12 +1470,12 @@
     },
     {
       "name": "RTVE La 1",
-      "url": "http://45.170.130.224:8000/play/a016/index.m3u8",
-      "raw_url": "http://45.170.130.224:8000/play/a016/index.m3u8",
+      "url": "https://ztnr.rtve.es/ztnr/1694255.m3u8",
+      "raw_url": "https://ztnr.rtve.es/ztnr/1694255.m3u8",
       "logo": "",
       "category": "Internacionales",
       "number": 178,
-      "backup_url": "https://ztnr.rtve.es/ztnr/1694255.m3u8"
+      "backup_url": "http://45.170.130.224:8000/play/a016/index.m3u8"
     },
     {
       "name": "Runtime Cine y Series",
@@ -1504,11 +1511,11 @@
     },
     {
       "name": "Paramount+ (Estados Unidos)",
-      "url": "http://89.187.179.148:826/1368/gXwiagaXda/110770",
-      "raw_url": "http://89.187.179.148:826/1368/gXwiagaXda/110770",
+      "url": "http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/index.m3u8",
+      "raw_url": "http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/index.m3u8",
       "logo": "",
       "category": "Internacionales",
-      "backup_url": "http://89.187.179.148:826/1368/gXwiagaXda/1489|http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/index.m3u8",
+      "backup_url": "http://89.187.179.148:826/1368/gXwiagaXda/110770|http://89.187.179.148:826/1368/gXwiagaXda/1489",
       "number": 183
     },
     {
@@ -1521,16 +1528,17 @@
     },
     {
       "name": "The Fishing & Hunting Channel",
-      "url": "http://88.212.15.19/live/test_fishing_hunting/playlist.m3u8",
-      "raw_url": "http://88.212.15.19/live/test_fishing_hunting/playlist.m3u8",
+      "url": "http://88.212.7.14/live/fishing_hun/index.m3u8|User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "raw_url": "http://88.212.7.14/live/fishing_hun/index.m3u8|User-Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
       "logo": "",
       "category": "Internacionales",
-      "number": 185
+      "number": 185,
+      "backup_url": "http://88.212.7.14/live/test_fishing_hunting/playlist.m3u8"
     },
     {
       "name": "Top Gear (24/7)",
-      "url": "https://aegis-cloudfront-1.tubi.video/33ccaca5-a666-4b28-8578-55a9ab9f06d5/playlist.m3u8",
-      "raw_url": "https://aegis-cloudfront-1.tubi.video/33ccaca5-a666-4b28-8578-55a9ab9f06d5/playlist.m3u8",
+      "url": "https://jmp2.uk/plu-636adc255bcf470007d6e0e2.m3u8",
+      "raw_url": "https://jmp2.uk/plu-636adc255bcf470007d6e0e2.m3u8",
       "logo": "",
       "category": "Internacionales",
       "number": 186
