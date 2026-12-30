@@ -12,7 +12,14 @@
     <script>
         (function() {
             const urlParams = new URLSearchParams(window.location.search);
-            const pin = (urlParams.get('pin') || '9999').toUpperCase();
+            const pin = (urlParams.get('pin') || '').toUpperCase();
+            if (!/^\d{6}$/.test(pin)) {
+                document.getElementById('status').textContent = 'PIN inválido';
+                if (window.AndroidBridge && window.AndroidBridge.onBridgeError) {
+                    window.AndroidBridge.onBridgeError('invalid-pin');
+                }
+                return;
+            }
             const hostPeerId = 'tvv-host-' + pin;
 
             let activeConn = null;
@@ -43,6 +50,12 @@
                         if (window.AndroidBridge && window.AndroidBridge.onClientConnected) {
                             window.AndroidBridge.onClientConnected();
                         }
+                        if (window.cloudHeartbeat) clearInterval(window.cloudHeartbeat);
+                        window.cloudHeartbeat = setInterval(() => {
+                            if (activeConn && activeConn.open && window.AndroidBridge && window.AndroidBridge.onClientHeartbeat) {
+                                window.AndroidBridge.onClientHeartbeat();
+                            }
+                        }, 3000);
                     });
 
                     conn.on('data', (data) => {
@@ -54,6 +67,7 @@
 
                     conn.on('close', () => {
                         activeConn = null;
+                        if (window.cloudHeartbeat) clearInterval(window.cloudHeartbeat);
                         document.getElementById('status').textContent = 'Cliente desconectado';
                         if (window.AndroidBridge && window.AndroidBridge.onClientDisconnected) {
                             window.AndroidBridge.onClientDisconnected();
@@ -62,6 +76,7 @@
 
                     conn.on('error', (err) => {
                         activeConn = null;
+                        if (window.cloudHeartbeat) clearInterval(window.cloudHeartbeat);
                     });
                 });
 

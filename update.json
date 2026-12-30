@@ -1,6 +1,7 @@
 {
-  "versionCode": 193,
-  "versionName": "2.95",
-  "apkUrl": "https://github.com/francis02347/tvparaguay-app/releases/download/v2.95/app-website-release.apk",
-  "releaseNotes": "Actualización automática de la versión completa (sabor web) construida para la versión v2.95."
+  "versionCode": 194,
+  "versionName": "2.96",
+  "apkUrl": "https://github.com/francis02347/tvparaguay-app/releases/download/v2.96/app-website-release.apk",
+  "releaseNotes": "Actualizaci?n v2.96: Emparejamiento del mando m?vil con enlace corto y PIN de seis d?gitos.",
+  "changelog": "El banner del reproductor ahora muestra tvv.lat/remote y un PIN ?nico de seis d?gitos. Se integr? en la app el puente de emparejamiento remoto por PeerJS. Se conserva el QR y el control directo por Wi-Fi local como alternativa sin Internet."
 }

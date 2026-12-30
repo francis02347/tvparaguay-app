@@ -652,13 +652,13 @@ body {
 
 .pin-inputs {
     display: flex;
-    gap: 10px;
+    gap: 7px;
     justify-content: center;
     margin-bottom: 24px;
 }
 
 .pin-digit {
-    width: 50px;
+    width: 42px;
     height: 60px;
     background: var(--surface-dark);
     border: 2px solid var(--border-color);

@@ -12,6 +12,13 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -32,7 +39,7 @@ import java.net.URL;
 import java.net.URLEncoder;
 import java.util.EnumMap;
 import java.util.Map;
-import java.util.Random;
+import java.security.SecureRandom;
 
 public class RemoteControlManager {
     private static final String TAG = "RemoteControlManager";
@@ -40,6 +47,8 @@ public class RemoteControlManager {
 
     private String pin;
     private LocalRemoteServer localServer;
+    private WebView cloudBridgeWebView;
+    private java.lang.ref.WeakReference<Activity> cloudBridgeActivityRef;
     private boolean isClientConnected = false;
     private RemoteCommandListener currentListener;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -80,7 +89,7 @@ public class RemoteControlManager {
     }
 
     private RemoteControlManager() {
-        int randomPin = 1000 + new Random().nextInt(9000);
+        int randomPin = 100000 + new SecureRandom().nextInt(900000);
         this.pin = String.valueOf(randomPin);
     }
 
@@ -105,6 +114,9 @@ public class RemoteControlManager {
             localServer.start();
             Log.d(TAG, "Local Wi-Fi Remote Server started.");
         }
+        if (context instanceof Activity) {
+            startCloudBridge((Activity) context);
+        }
 
         // Iniciar monitor de latidos / presencia de clientes remotos
         mainHandler.removeCallbacks(heartbeatCleanerRunnable);
@@ -112,6 +124,90 @@ public class RemoteControlManager {
 
         // Precargar codigo QR en segundo plano
         getOrGenerateQrBitmap(appContext, null);
+    }
+
+    private synchronized void startCloudBridge(Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
+        Activity currentBridgeActivity = cloudBridgeActivityRef != null
+                ? cloudBridgeActivityRef.get() : null;
+        if (cloudBridgeWebView != null && currentBridgeActivity == activity) return;
+
+        if (cloudBridgeWebView != null) {
+            try {
+                ViewGroup parent = (ViewGroup) cloudBridgeWebView.getParent();
+                if (parent != null) parent.removeView(cloudBridgeWebView);
+                cloudBridgeWebView.stopLoading();
+                cloudBridgeWebView.destroy();
+            } catch (Exception ignored) {}
+            cloudBridgeWebView = null;
+        }
+
+        try {
+            WebView webView = new WebView(activity);
+            WebSettings settings = webView.getSettings();
+            settings.setJavaScriptEnabled(true);
+            settings.setDomStorageEnabled(true);
+            settings.setAllowFileAccess(true);
+            settings.setMediaPlaybackRequiresUserGesture(false);
+            webView.setWebViewClient(new WebViewClient());
+            webView.addJavascriptInterface(new CloudBridge(), "AndroidBridge");
+            webView.setAlpha(0.01f);
+            webView.setFocusable(false);
+            webView.setFocusableInTouchMode(false);
+            webView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            activity.addContentView(webView, new FrameLayout.LayoutParams(
+                    1, 1, Gravity.TOP | Gravity.START));
+            cloudBridgeWebView = webView;
+            cloudBridgeActivityRef = new java.lang.ref.WeakReference<>(activity);
+            webView.loadUrl("file:///android_asset/remote_bridge.html?pin=" + pin);
+            Log.d(TAG, "Cloud pairing bridge starting for PIN " + pin);
+        } catch (Exception e) {
+            Log.e(TAG, "Could not start cloud pairing bridge", e);
+        }
+    }
+
+    private final class CloudBridge {
+        @JavascriptInterface
+        public void onBridgeReady(String bridgePin) {
+            if (pin.equals(bridgePin)) {
+                Log.d(TAG, "Cloud pairing bridge ready for PIN " + bridgePin);
+                sendNowPlayingToCloud();
+            } else {
+                Log.w(TAG, "Cloud bridge PIN did not match the active PIN.");
+            }
+        }
+
+        @JavascriptInterface
+        public void onClientConnected() {
+            recordClientHeartbeat("cloud_peer");
+            sendNowPlayingToCloud();
+        }
+
+        @JavascriptInterface
+        public void onClientHeartbeat() {
+            recordClientHeartbeat("cloud_peer");
+        }
+
+        @JavascriptInterface
+        public void onClientDisconnected() {
+            removeClient("cloud_peer");
+        }
+
+        @JavascriptInterface
+        public void onBridgeError(String error) {
+            Log.w(TAG, "Cloud pairing bridge error: " + error);
+        }
+
+        @JavascriptInterface
+        public void onCommand(String commandJson) {
+            try {
+                JSONObject data = new JSONObject(commandJson);
+                String action = data.optString("action", "");
+                if (!action.isEmpty()) dispatchDirectCommand(action, data);
+            } catch (Exception e) {
+                Log.w(TAG, "Ignoring invalid cloud remote command", e);
+            }
+        }
     }
 
     public void setListener(RemoteCommandListener listener) {
@@ -286,6 +382,28 @@ public class RemoteControlManager {
     public void notifyNowPlaying(String channelName, int channelNumber) {
         this.lastChannelName = channelName != null ? channelName : "";
         this.lastChannelNumber = channelNumber;
+        sendNowPlayingToCloud();
+    }
+
+    private void sendNowPlayingToCloud() {
+        JSONObject payload = new JSONObject();
+        try {
+            payload.put("type", "NOW_PLAYING");
+            payload.put("channelName", this.lastChannelName);
+            payload.put("channelNumber", this.lastChannelNumber);
+            sendCloudMessage(payload);
+        } catch (Exception e) {
+            Log.w(TAG, "Could not send now-playing state to remote", e);
+        }
+    }
+
+    private void sendCloudMessage(JSONObject payload) {
+        WebView webView = cloudBridgeWebView;
+        if (webView == null || payload == null) return;
+        String jsonString = JSONObject.quote(payload.toString());
+        webView.post(() -> webView.evaluateJavascript(
+                "if (window.sendToRemote) window.sendToRemote(JSON.parse(" + jsonString + "));",
+                null));
     }
 
     public void dispatchDirectCommand(String action, JSONObject data) {
@@ -334,8 +452,6 @@ public class RemoteControlManager {
         String wifiIp = LocalRemoteServer.getWifiIpAddress(activity);
         boolean isLan = LocalRemoteServer.isValidLanIp(wifiIp);
         String localRemoteUrl = "http://" + wifiIp + ":" + LocalRemoteServer.PORT + "/";
-        String cloudRemoteUrl = "https://tvv.lat/remote.html?pin=" + pin;
-
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
         LinearLayout layout = new LinearLayout(activity);
         layout.setOrientation(LinearLayout.VERTICAL);
@@ -355,7 +471,7 @@ public class RemoteControlManager {
 
         // Subtítulo
         TextView tvSub = new TextView(activity);
-        tvSub.setText("Apunta con la cámara de tu celular al código QR");
+        tvSub.setText("Escanea el QR local o vincula con el código desde el celular");
         tvSub.setTextSize(13);
         tvSub.setTextColor(Color.parseColor("#94a3b8"));
         tvSub.setGravity(Gravity.CENTER);
@@ -381,7 +497,7 @@ public class RemoteControlManager {
 
         // Dirección Web Local directa (Recomendada)
         TextView tvLocalUrlLabel = new TextView(activity);
-        tvLocalUrlLabel.setText("Opción 1: En tu celular abre en el navegador:");
+        tvLocalUrlLabel.setText("Wi-Fi local (misma red, sin Internet): escanea el QR o abre:");
         tvLocalUrlLabel.setTextSize(12);
         tvLocalUrlLabel.setTextColor(Color.parseColor("#94a3b8"));
         tvLocalUrlLabel.setGravity(Gravity.CENTER);
@@ -389,7 +505,7 @@ public class RemoteControlManager {
 
         TextView tvLocalUrl = new TextView(activity);
         tvLocalUrl.setText(localRemoteUrl);
-        tvLocalUrl.setTextSize(18);
+        tvLocalUrl.setTextSize(15);
         tvLocalUrl.setTypeface(android.graphics.Typeface.MONOSPACE, android.graphics.Typeface.BOLD);
         tvLocalUrl.setTextColor(Color.parseColor("#00f0ff"));
         tvLocalUrl.setGravity(Gravity.CENTER);
@@ -397,22 +513,31 @@ public class RemoteControlManager {
         tvLocalUrl.setPadding(0, urlMargin, 0, (int) (8 * activity.getResources().getDisplayMetrics().density));
         layout.addView(tvLocalUrl);
 
-        // Opción 2: tvv.lat/remote
+        // Enlace corto y PIN para emparejamiento por Internet
         TextView tvCloudLabel = new TextView(activity);
-        tvCloudLabel.setText("Opción 2: Entra a tvv.lat/remote e ingresa la IP o el PIN: " + pin);
-        tvCloudLabel.setTextSize(11);
+        tvCloudLabel.setText("Desde cualquier red (requiere Internet): tvv.lat/remote");
+        tvCloudLabel.setTextSize(13);
         tvCloudLabel.setTextColor(Color.parseColor("#cbd5e1"));
         tvCloudLabel.setGravity(Gravity.CENTER);
-        tvCloudLabel.setPadding(0, 0, 0, (int) (10 * activity.getResources().getDisplayMetrics().density));
+        tvCloudLabel.setPadding(0, 0, 0, (int) (4 * activity.getResources().getDisplayMetrics().density));
         layout.addView(tvCloudLabel);
+
+        TextView tvPin = new TextView(activity);
+        tvPin.setText("Código de vinculación: " + pin);
+        tvPin.setTextSize(22);
+        tvPin.setTypeface(android.graphics.Typeface.MONOSPACE, android.graphics.Typeface.BOLD);
+        tvPin.setTextColor(Color.parseColor("#00f0ff"));
+        tvPin.setGravity(Gravity.CENTER);
+        tvPin.setPadding(0, 0, 0, (int) (10 * activity.getResources().getDisplayMetrics().density));
+        layout.addView(tvPin);
 
         // Estado
         TextView tvStatus = new TextView(activity);
         if (isLan) {
-            tvStatus.setText("● Wi-Fi Local Activo (" + wifiIp + ":8088)");
+            tvStatus.setText("● Wi-Fi local activo · PIN remoto: " + pin);
             tvStatus.setTextColor(Color.parseColor("#10b981"));
         } else {
-            tvStatus.setText("⚠ Conecta tu televisor a la red Wi-Fi");
+            tvStatus.setText("⚠ Conecta tu televisor a Internet para vincular por PIN");
             tvStatus.setTextColor(Color.parseColor("#f59e0b"));
         }
         tvStatus.setTextSize(12);

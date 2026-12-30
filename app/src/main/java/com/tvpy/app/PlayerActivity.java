@@ -2922,12 +2922,8 @@ if (keyCode == android.view.KeyEvent.KEYCODE_BACK) {
                 .start();
 
         if (tvRemoteQrUrl != null) {
-            String wifiIp = LocalRemoteServer.getWifiIpAddress(PlayerActivity.this);
-            if (wifiIp != null && !wifiIp.isEmpty()) {
-                tvRemoteQrUrl.setText("http://" + wifiIp + ":" + LocalRemoteServer.PORT);
-            } else {
-                tvRemoteQrUrl.setText("Conecta a Wi-Fi");
-            }
+            tvRemoteQrUrl.setText("tvv.lat/remote · PIN " +
+                    RemoteControlManager.getInstance().getPin());
         }
     }
 

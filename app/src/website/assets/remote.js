@@ -71,7 +71,9 @@
             document.getElementById('pin-1'),
             document.getElementById('pin-2'),
             document.getElementById('pin-3'),
-            document.getElementById('pin-4')
+            document.getElementById('pin-4'),
+            document.getElementById('pin-5'),
+            document.getElementById('pin-6')
         ],
         btnConnectPin: document.getElementById('btn-connect-pin'),
 
@@ -565,11 +567,11 @@
         dom.btnConnectPin.addEventListener('click', () => {
             haptic(30);
             const pin = dom.pinInputs.map(i => i.value).join('');
-            if (pin.length === 4) {
+            if (pin.length === 6) {
                 dom.pairingModal.classList.add('hidden');
                 initPeerConnection(pin);
             } else {
-                alert('Ingresa los 4 dígitos del PIN.');
+                alert('Ingresa los 6 dígitos del PIN.');
             }
         });
 
@@ -591,7 +593,7 @@
         // Manejo de foco entre los inputs del PIN
         dom.pinInputs.forEach((input, idx) => {
             input.addEventListener('input', () => {
-                if (input.value.length === 1 && idx < 3) {
+                if (input.value.length === 1 && idx < dom.pinInputs.length - 1) {
                     dom.pinInputs[idx + 1].focus();
                 }
             });
@@ -916,7 +918,7 @@
                 initPeerConnection(last);
             } else {
                 setConnectionStatus('disconnected', 'Toca PIN o IP');
-                diag.log('Esperando emparejamiento por IP Wi-Fi o PIN de 4 dígitos.', 'info');
+                diag.log('Esperando emparejamiento por IP Wi-Fi o PIN de 6 dígitos.', 'info');
             }
         }
     }
