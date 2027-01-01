@@ -2,6 +2,5 @@
   "versionCode": 195,
   "versionName": "2.97",
   "apkUrl": "https://github.com/francis02347/tvparaguay-app/releases/download/v2.97/app-website-release.apk",
-  "releaseNotes": "Actualización v2.97: reconexión automática del mando remoto por PIN y diagnóstico visible del estado del puente.",
-  "changelog": "El puente remoto de la TV reintenta el registro ante fallos de CDN o señalización. Se agregó CDN alternativo para PeerJS, reintentos con espera progresiva, diagnóstico del estado del PIN y validación de códigos antiguos. El cliente móvil también reintenta conexiones y descarta eventos de sesiones anteriores."
+  "releaseNotes": "Actualización automática de la versión completa (sabor web) construida para la versión v2.97."
 }
