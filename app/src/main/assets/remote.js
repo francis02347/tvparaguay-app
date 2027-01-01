@@ -1,5 +1,5 @@
 /**
- * TVV REMOTE - Mobile Client Controller (v2.76)
+ * TVV REMOTE - Mobile Client Controller (v2.77)
  * Soporte dual: Red Wi-Fi Local directa (sin internet) y WebRTC P2P (PeerJS)
  * Sistema de Diagnóstico Técnico en Tiempo Real y Códigos de Error Específicos
  */
@@ -36,6 +36,7 @@
         currentErrorCode: null,
         currentErrorDesc: null,
         toastTimer: null,
+        connectAttemptTimer: null,
         logs: []
     };
 
@@ -352,7 +353,15 @@
     // ==========================================================================
     function initPeerConnection(targetRoom) {
         if (!targetRoom) return;
-        state.roomCode = targetRoom.toUpperCase().trim();
+        const normalizedRoom = String(targetRoom).trim();
+        if (!/^\d{6}$/.test(normalizedRoom)) {
+            localStorage.removeItem('tvv_last_room');
+            diag.log(`PIN inválido descartado (${normalizedRoom}); se requieren seis dígitos.`, 'warn', 'ERR_INVALID_PIN');
+            setConnectionStatus('disconnected', 'Ingresa PIN de 6 dígitos');
+            if (dom.pairingModal) dom.pairingModal.classList.remove('hidden');
+            return;
+        }
+        state.roomCode = normalizedRoom;
         if (dom.diagModeVal) dom.diagModeVal.textContent = `Nube WebRTC (PIN: ${state.roomCode})`;
         if (dom.roomCodeTag) dom.roomCodeTag.textContent = state.roomCode;
         setConnectionStatus('connecting', 'Buscando TV...');
@@ -363,6 +372,10 @@
         if (state.reconnectTimer) {
             clearTimeout(state.reconnectTimer);
             state.reconnectTimer = null;
+        }
+        if (state.connectAttemptTimer) {
+            clearTimeout(state.connectAttemptTimer);
+            state.connectAttemptTimer = null;
         }
         if (state.conn) {
             try { state.conn.close(); } catch (e) {}
@@ -384,7 +397,7 @@
         const remotePeerId = 'tvv-remote-' + Math.random().toString(36).substring(2, 9);
         diag.log(`Conectando al servidor de señalización con ID móvil: ${remotePeerId}...`, 'info');
 
-        state.peer = new Peer(remotePeerId, {
+        const peer = new Peer(remotePeerId, {
             debug: 0,
             config: {
                 iceServers: [
@@ -394,13 +407,17 @@
             }
         });
 
-        state.peer.on('open', (id) => {
+        state.peer = peer;
+
+        peer.on('open', (id) => {
+            if (state.peer !== peer) return;
             diag.log(`Servidor de señalización conectado exitosamente. ID asignado: ${id}`, 'success');
             const hostPeerId = 'tvv-host-' + state.roomCode;
             connectToHost(hostPeerId);
         });
 
-        state.peer.on('error', (err) => {
+        peer.on('error', (err) => {
+            if (state.peer !== peer) return;
             const type = err.type || 'unknown';
             diag.log(`Error PeerJS [${type}]: ${err.message}`, 'error');
 
@@ -439,43 +456,99 @@
                 diag.showBanner(code, 'Error de Enlace', `Causa: ${err.message}`);
             }
         });
+
+        peer.on('disconnected', () => {
+            if (state.peer !== peer || state.isConnected) return;
+            diag.log('Se perdió el servidor de señalización; reabriendo el registro móvil...', 'warn');
+            try {
+                peer.reconnect();
+                if (state.reconnectTimer) clearTimeout(state.reconnectTimer);
+                state.reconnectTimer = setTimeout(() => {
+                    if (state.peer === peer && peer.disconnected && !state.isConnected) {
+                        initPeerConnection(state.roomCode);
+                    }
+                }, 5000);
+            } catch (e) {
+                if (state.reconnectTimer) clearTimeout(state.reconnectTimer);
+                state.reconnectTimer = setTimeout(() => {
+                    if (state.peer === peer && !state.isConnected) {
+                        initPeerConnection(state.roomCode);
+                    }
+                }, 3000);
+            }
+        });
     }
 
     function connectToHost(hostPeerId) {
         if (!state.peer || state.peer.destroyed) return;
+        if (state.conn) {
+            try { state.conn.close(); } catch (e) {}
+            state.conn = null;
+        }
+        const peer = state.peer;
         diag.log(`Sincronizando canal de datos P2P con: ${hostPeerId}...`, 'info');
         setConnectionStatus('connecting', 'Sincronizando...');
 
-        state.conn = state.peer.connect(hostPeerId, {
+        const conn = peer.connect(hostPeerId, {
             reliable: true,
             serialization: 'json'
         });
+        state.conn = conn;
+        state.connectAttemptTimer = setTimeout(() => {
+            if (state.peer !== peer || state.conn !== conn || state.isConnected) return;
+            diag.log('La TV no respondió al intento; se vuelve a buscar el PIN...', 'warn', 'ERR_CONNECT_TIMEOUT');
+            try { conn.close(); } catch (e) {}
+            if (state.conn === conn) state.conn = null;
+            connectToHost(hostPeerId);
+        }, 12000);
 
-        state.conn.on('open', () => {
+        conn.on('open', () => {
+            if (state.peer !== peer || state.conn !== conn) return;
+            if (state.connectAttemptTimer) {
+                clearTimeout(state.connectAttemptTimer);
+                state.connectAttemptTimer = null;
+            }
+            if (state.reconnectTimer) {
+                clearTimeout(state.reconnectTimer);
+                state.reconnectTimer = null;
+            }
             diag.log(`¡Canal de datos abierto con éxito con la TV (${hostPeerId})!`, 'success');
             setConnectionStatus('connected', 'Conectado');
             diag.hideBanner();
             haptic(60);
-            sendCommand({ action: 'HELLO', client: 'TVV Mobile Remote v2.70' });
+            sendCommand({ action: 'HELLO', client: 'TVV Mobile Remote v2.77' });
         });
 
-        state.conn.on('data', (data) => {
+        conn.on('data', (data) => {
+            if (state.peer !== peer || state.conn !== conn) return;
             diag.log(`Mensaje recibido de la TV: ${JSON.stringify(data)}`, 'info');
             handleHostMessage(data);
         });
 
-        state.conn.on('close', () => {
+        conn.on('close', () => {
+            if (state.peer !== peer || state.conn !== conn) return;
+            if (state.connectAttemptTimer) {
+                clearTimeout(state.connectAttemptTimer);
+                state.connectAttemptTimer = null;
+            }
+            state.conn = null;
             const code = 'ERR_CONNECTION_CLOSED';
             diag.log('La conexión con la TV se ha cerrado.', 'warn', code);
             setConnectionStatus('connecting', 'Reconectando TV...');
             diag.showBanner(code, 'Conexión Perdida', 'La TV se desconectó o la app se cerró.');
             if (state.reconnectTimer) clearTimeout(state.reconnectTimer);
             state.reconnectTimer = setTimeout(() => {
-                connectToHost(hostPeerId);
+                if (state.peer !== peer || state.isConnected) return;
+                if (peer.disconnected) {
+                    initPeerConnection(state.roomCode);
+                } else {
+                    connectToHost(hostPeerId);
+                }
             }, 3000);
         });
 
-        state.conn.on('error', (err) => {
+        conn.on('error', (err) => {
+            if (state.peer !== peer || state.conn !== conn) return;
             diag.log(`Error en DataConnection: ${err.message}`, 'error', 'ERR_DATA_CHANNEL');
             setConnectionStatus('connecting', 'Buscando señal...');
         });
@@ -904,7 +977,7 @@
     setupPairingModal();
     setupDiagModal();
 
-    diag.log('Iniciando TVV Remote v2.70...', 'info');
+    diag.log('Iniciando TVV Remote v2.77...', 'info');
 
     if (isLocalMode) {
         initLocalWifiMode();

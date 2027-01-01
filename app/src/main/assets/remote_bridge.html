@@ -3,14 +3,39 @@
 <head>
     <meta charset="utf-8">
     <title>TVV Remote Bridge</title>
-    <!-- PeerJS para enlace WebRTC P2P con el celular -->
-    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script>
+        // No depender de un solo CDN: si el primero falla, probar el alternativo.
+        const peerJsSources = [
+            'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
+            'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
+        ];
+        let peerJsSourceIndex = 0;
+        function loadPeerJs() {
+            if (peerJsSourceIndex >= peerJsSources.length) {
+                if (window.AndroidBridge && window.AndroidBridge.onBridgeError) {
+                    window.AndroidBridge.onBridgeError('peerjs-cdn-unavailable');
+                }
+                document.getElementById('status').textContent =
+                    'Sin librería PeerJS; reintentando conexión...';
+                setTimeout(() => {
+                    peerJsSourceIndex = 0;
+                    loadPeerJs();
+                }, 10000);
+                return;
+            }
+            const script = document.createElement('script');
+            script.src = peerJsSources[peerJsSourceIndex++];
+            script.onload = startBridge;
+            script.onerror = loadPeerJs;
+            document.head.appendChild(script);
+        }
+    </script>
 </head>
 <body style="background:#000; color:#fff; font-family:sans-serif;">
     <div id="status">Iniciando puente de control remoto...</div>
 
     <script>
-        (function() {
+        function startBridge() {
             const urlParams = new URLSearchParams(window.location.search);
             const pin = (urlParams.get('pin') || '').toUpperCase();
             if (!/^\d{6}$/.test(pin)) {
@@ -21,11 +46,43 @@
                 return;
             }
             const hostPeerId = 'tvv-host-' + pin;
-
             let activeConn = null;
+            let peer = null;
+            let retryTimer = null;
+            let retryDelay = 2000;
+            let stopped = false;
 
-            try {
-                const peer = new Peer(hostPeerId, {
+            function notifyError(error) {
+                if (window.AndroidBridge && window.AndroidBridge.onBridgeError) {
+                    window.AndroidBridge.onBridgeError(String(error || 'unknown'));
+                }
+            }
+
+            function scheduleReconnect(reason) {
+                if (stopped || retryTimer) return;
+                document.getElementById('status').textContent =
+                    'Puente desconectado (' + reason + '); reintentando...';
+                notifyError(reason);
+                const oldPeer = peer;
+                peer = null;
+                activeConn = null;
+                if (oldPeer && !oldPeer.destroyed) {
+                    try { oldPeer.destroy(); } catch (e) {}
+                }
+                retryTimer = setTimeout(() => {
+                    retryTimer = null;
+                    connectPeer();
+                }, retryDelay);
+                retryDelay = Math.min(retryDelay * 2, 30000);
+            }
+
+            function connectPeer() {
+                if (stopped || typeof Peer === 'undefined') {
+                    scheduleReconnect('peerjs-not-loaded');
+                    return;
+                }
+                try {
+                    const currentPeer = new Peer(hostPeerId, {
                     debug: 0,
                     config: {
                         iceServers: [
@@ -34,15 +91,22 @@
                         ]
                     }
                 });
+                    peer = currentPeer;
 
-                peer.on('open', (id) => {
+                    currentPeer.on('open', (id) => {
+                    if (peer !== currentPeer) return;
+                    retryDelay = 2000;
                     document.getElementById('status').textContent = 'Listo en sala: ' + hostPeerId;
                     if (window.AndroidBridge && window.AndroidBridge.onBridgeReady) {
                         window.AndroidBridge.onBridgeReady(pin);
                     }
                 });
 
-                peer.on('connection', (conn) => {
+                    currentPeer.on('connection', (conn) => {
+                    if (peer !== currentPeer) {
+                        conn.close();
+                        return;
+                    }
                     activeConn = conn;
 
                     conn.on('open', () => {
@@ -77,29 +141,50 @@
                     conn.on('error', (err) => {
                         activeConn = null;
                         if (window.cloudHeartbeat) clearInterval(window.cloudHeartbeat);
+                        notifyError('data-' + (err.type || err.message || 'error'));
                     });
                 });
 
-                peer.on('error', (err) => {
+                    currentPeer.on('disconnected', () => {
+                        if (peer === currentPeer) scheduleReconnect('signaling-disconnected');
+                    });
+
+                    currentPeer.on('close', () => {
+                        if (peer === currentPeer) scheduleReconnect('peer-closed');
+                    });
+
+                    currentPeer.on('error', (err) => {
+                    if (peer !== currentPeer) return;
                     document.getElementById('status').textContent = 'Error: ' + err.type;
-                    if (window.AndroidBridge && window.AndroidBridge.onBridgeError) {
-                        window.AndroidBridge.onBridgeError(err.type);
+                    notifyError(err.type || err.message);
+                    // Puede ser una sesión anterior de esta TV que aún no liberó el PIN.
+                    if (err.type === 'unavailable-id') {
+                        retryDelay = Math.max(retryDelay, 5000);
+                        scheduleReconnect('pin-temporarily-in-use');
+                        return;
+                    }
+                    if (err.type === 'network' || err.type === 'server-error' ||
+                            err.type === 'socket-error' || err.type === 'socket-closed') {
+                        scheduleReconnect(err.type);
                     }
                 });
 
-                // Función invocada desde Java para responder al celular (ej. enviar canal actual)
-                window.sendToRemote = function(payload) {
-                    if (activeConn && activeConn.open) {
-                        try {
-                            activeConn.send(payload);
-                        } catch (e) {}
-                    }
-                };
+                    // Función invocada desde Java para responder al celular.
+                    window.sendToRemote = function(payload) {
+                        if (activeConn && activeConn.open) {
+                            try { activeConn.send(payload); } catch (e) {}
+                        }
+                    };
 
-            } catch (err) {
-                document.getElementById('status').textContent = 'Error crítico: ' + err;
+                } catch (err) {
+                    scheduleReconnect(err.message || 'peer-init-failed');
+                }
             }
-        })();
+
+            connectPeer();
+        }
+
+        loadPeerJs();
     </script>
 </body>
 </html>

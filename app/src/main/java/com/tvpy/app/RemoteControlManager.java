@@ -17,6 +17,9 @@ import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Button;
@@ -49,6 +52,9 @@ public class RemoteControlManager {
     private LocalRemoteServer localServer;
     private WebView cloudBridgeWebView;
     private java.lang.ref.WeakReference<Activity> cloudBridgeActivityRef;
+    private volatile boolean cloudBridgeReady;
+    private volatile String cloudBridgeStatus = "Conectando al servicio de emparejamiento por PIN...";
+    private TextView cloudBridgeStatusView;
     private boolean isClientConnected = false;
     private RemoteCommandListener currentListener;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -143,13 +149,29 @@ public class RemoteControlManager {
         }
 
         try {
+            updateCloudBridgeStatus("Conectando TV al servicio de PIN...", false);
             WebView webView = new WebView(activity);
             WebSettings settings = webView.getSettings();
             settings.setJavaScriptEnabled(true);
             settings.setDomStorageEnabled(true);
             settings.setAllowFileAccess(true);
             settings.setMediaPlaybackRequiresUserGesture(false);
-            webView.setWebViewClient(new WebViewClient());
+            webView.setWebViewClient(new WebViewClient() {
+                @Override
+                public void onReceivedError(WebView view, WebResourceRequest request,
+                                            WebResourceError error) {
+                    Log.e(TAG, "Cloud bridge WebView error " + error.getErrorCode() + ": "
+                            + error.getDescription() + " (" + request.getUrl() + ")");
+                }
+            });
+            webView.setWebChromeClient(new WebChromeClient() {
+                @Override
+                public boolean onConsoleMessage(android.webkit.ConsoleMessage message) {
+                    Log.d(TAG, "Cloud bridge JS: " + message.message()
+                            + " at " + message.sourceId() + ":" + message.lineNumber());
+                    return true;
+                }
+            });
             webView.addJavascriptInterface(new CloudBridge(), "AndroidBridge");
             webView.setAlpha(0.01f);
             webView.setFocusable(false);
@@ -171,9 +193,11 @@ public class RemoteControlManager {
         public void onBridgeReady(String bridgePin) {
             if (pin.equals(bridgePin)) {
                 Log.d(TAG, "Cloud pairing bridge ready for PIN " + bridgePin);
+                updateCloudBridgeStatus("● PIN listo para conectar: " + bridgePin, true);
                 sendNowPlayingToCloud();
             } else {
                 Log.w(TAG, "Cloud bridge PIN did not match the active PIN.");
+                updateCloudBridgeStatus("⚠ El puente remoto informó un PIN distinto; reintentando...", false);
             }
         }
 
@@ -195,7 +219,8 @@ public class RemoteControlManager {
 
         @JavascriptInterface
         public void onBridgeError(String error) {
-            Log.w(TAG, "Cloud pairing bridge error: " + error);
+            Log.w(TAG, "Cloud pairing bridge error for PIN " + pin + ": " + error);
+            updateCloudBridgeStatus("⚠ Servicio PIN reconectando (" + error + ")", false);
         }
 
         @JavascriptInterface
@@ -212,6 +237,18 @@ public class RemoteControlManager {
 
     public void setListener(RemoteCommandListener listener) {
         this.currentListener = listener;
+    }
+
+    private void updateCloudBridgeStatus(String status, boolean ready) {
+        cloudBridgeReady = ready;
+        cloudBridgeStatus = status;
+        mainHandler.post(() -> {
+            TextView statusView = cloudBridgeStatusView;
+            if (statusView != null && statusView.isAttachedToWindow()) {
+                statusView.setText(cloudBridgeStatus);
+                statusView.setTextColor(Color.parseColor(cloudBridgeReady ? "#10b981" : "#f59e0b"));
+            }
+        });
     }
 
     public void setActiveActivity(Activity activity) {
@@ -450,7 +487,6 @@ public class RemoteControlManager {
         if (activity == null || activity.isFinishing()) return;
 
         String wifiIp = LocalRemoteServer.getWifiIpAddress(activity);
-        boolean isLan = LocalRemoteServer.isValidLanIp(wifiIp);
         String localRemoteUrl = "http://" + wifiIp + ":" + LocalRemoteServer.PORT + "/";
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
         LinearLayout layout = new LinearLayout(activity);
@@ -533,17 +569,13 @@ public class RemoteControlManager {
 
         // Estado
         TextView tvStatus = new TextView(activity);
-        if (isLan) {
-            tvStatus.setText("● Wi-Fi local activo · PIN remoto: " + pin);
-            tvStatus.setTextColor(Color.parseColor("#10b981"));
-        } else {
-            tvStatus.setText("⚠ Conecta tu televisor a Internet para vincular por PIN");
-            tvStatus.setTextColor(Color.parseColor("#f59e0b"));
-        }
+        tvStatus.setText(cloudBridgeStatus);
+        tvStatus.setTextColor(Color.parseColor(cloudBridgeReady ? "#10b981" : "#f59e0b"));
         tvStatus.setTextSize(12);
         tvStatus.setGravity(Gravity.CENTER);
         tvStatus.setPadding(0, 0, 0, (int) (16 * activity.getResources().getDisplayMetrics().density));
         layout.addView(tvStatus);
+        cloudBridgeStatusView = tvStatus;
 
         // Botón Cerrar
         Button btnClose = new Button(activity);
@@ -559,6 +591,9 @@ public class RemoteControlManager {
         }
 
         btnClose.setOnClickListener(v -> dialog.dismiss());
+        dialog.setOnDismissListener(ignored -> {
+            if (cloudBridgeStatusView == tvStatus) cloudBridgeStatusView = null;
+        });
         dialog.show();
 
         // Generar o usar QR en cache apuntando al servidor local Wi-Fi
