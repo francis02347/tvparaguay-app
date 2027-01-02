@@ -2,6 +2,5 @@
   "versionCode": 196,
   "versionName": "2.98",
   "apkUrl": "https://github.com/francis02347/tvparaguay-app/releases/download/v2.98/app-website-release.apk",
-  "releaseNotes": "Actualización v2.98: el mando remoto por PIN funciona también mientras se reproduce un canal.",
-  "changelog": "El puente remoto por PIN ahora se asegura al reanudar tanto el menú como el reproductor. Ya no es necesario salir del canal y volver al menú principal para registrar la TV en la nube."
+  "releaseNotes": "Actualización automática de la versión completa (sabor web) construida para la versión v2.98."
 }
