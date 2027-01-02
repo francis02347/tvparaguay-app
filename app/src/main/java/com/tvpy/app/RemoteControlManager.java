@@ -132,6 +132,12 @@ public class RemoteControlManager {
         getOrGenerateQrBitmap(appContext, null);
     }
 
+    public void ensureCloudBridge(Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
+        this.appContext = activity.getApplicationContext();
+        startCloudBridge(activity);
+    }
+
     private synchronized void startCloudBridge(Activity activity) {
         if (activity == null || activity.isFinishing()) return;
         Activity currentBridgeActivity = cloudBridgeActivityRef != null

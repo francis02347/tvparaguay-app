@@ -237,6 +237,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        RemoteControlManager.getInstance().ensureCloudBridge(this);
         RemoteControlManager.getInstance().setActiveActivity(this);
         RemoteControlManager.getInstance().setListener(new RemoteControlManager.RemoteCommandListener() {
             @Override

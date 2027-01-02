@@ -2531,6 +2531,7 @@ if (keyCode == android.view.KeyEvent.KEYCODE_BACK) {
         super.onResume();
         isPlayerActive = true;
         enterImmersiveMode();
+        RemoteControlManager.getInstance().ensureCloudBridge(this);
         RemoteControlManager.getInstance().setActiveActivity(this);
         RemoteControlManager.getInstance().setListener(new RemoteControlManager.RemoteCommandListener() {
             @Override
